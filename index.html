@@ -1,0 +1,1631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#080706" />
+<meta name="description" content="Sweet Juliette — Luxury handwoven silk fashion. Bespoke gowns, anarkali sets, sarees. As seen in Forbes. Worn by Hollywood & Bollywood icons." />
+<title>Sweet Juliette — Luxury Silk Fashion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+/* =====================================================
+   SWEET JULIETTE — DESIGN SYSTEM v2.0
+   Black · Rose · Gold · Silk
+   ===================================================== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#080706;--surface:#110f10;--s2:#1c181a;--s3:#262022;
+  --bd:rgba(242,236,231,.07);--bdm:rgba(242,236,231,.13);--bdl:rgba(242,236,231,.22);
+  --ac:#c8395d;--ach:#d4456a;--acd:rgba(200,57,93,.12);--acg:rgba(200,57,93,.25);
+  --gold:#c4a46b;--goldd:rgba(196,164,107,.12);
+  --tx:#f2ece7;--tx2:#b5a9a4;--tx3:#7a706b;
+  --ff:'Cormorant Garamond',Georgia,serif;
+  --fb:'Outfit',system-ui,sans-serif;
+  --ah:36px;--hh:64px;
+  --ease:cubic-bezier(.4,0,.2,1);
+  --tf:.15s var(--ease);--tm:.25s var(--ease);--ts:.4s var(--ease);
+  --r:6px;--rm:10px;--rl:18px;--rxl:28px;--rf:999px;
+}
+html{font-size:16px;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--tx);font-family:var(--fb);font-weight:400;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::before{content:'';position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:.016;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:128px}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;font-family:var(--fb);border:none;background:none}
+input,textarea,select{font-family:var(--fb)}
+ul,ol{list-style:none}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--s3);border-radius:3px}
+@media(max-width:767px){::-webkit-scrollbar{display:none}}
+
+/* ---- LOADER ---- */
+#loader{position:fixed;inset:0;background:var(--bg);z-index:9998;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;transition:opacity .6s var(--ease)}
+#loader.gone{opacity:0;pointer-events:none}
+.ld-logo{font-family:var(--ff);font-size:40px;font-style:italic;letter-spacing:.04em;animation:ldpulse 1.8s ease infinite}
+.ld-logo span{color:var(--ac)}
+.ld-bar{width:100px;height:1px;background:var(--bd);overflow:hidden;border-radius:1px}
+.ld-bar::after{content:'';position:absolute;inset:0;background:var(--ac);animation:ldsweep 1.4s var(--ease) infinite}
+@keyframes ldpulse{0%,100%{opacity:.5}50%{opacity:1}}
+@keyframes ldsweep{0%{transform:translateX(-100%)}100%{transform:translateX(200%)}}
+
+/* ---- ANNOUNCE BAR ---- */
+.abar{height:var(--ah);background:var(--ac);overflow:hidden;display:flex;align-items:center}
+.atrack{display:flex;white-space:nowrap;animation:ascroll 28s linear infinite}
+.aitm{display:inline-flex;align-items:center;gap:10px;padding:0 40px;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:#fff}
+.aitm::after{content:'✦';font-size:7px;opacity:.7}
+@keyframes ascroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ---- HEADER ---- */
+.hdr{position:sticky;top:0;z-index:1000;height:var(--hh);background:rgba(8,7,6,.93);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-bottom:1px solid var(--bd);display:flex;align-items:center;padding:0 20px;gap:16px;transition:var(--ts)}
+@media(min-width:1024px){.hdr{padding:0 48px}}
+.hdr-logo{flex:1;cursor:pointer}
+.logo-t{font-family:var(--ff);font-size:26px;font-weight:500;font-style:italic;letter-spacing:.05em;white-space:nowrap}
+.logo-t span{color:var(--ac)}
+.hdr-nav{display:none}
+@media(min-width:1024px){.hdr-nav{display:flex;align-items:center;gap:2px}}
+.ni{position:relative}
+.nl{font-size:11.5px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:var(--tx2);padding:8px 13px;border-radius:var(--r);transition:color var(--tf),background var(--tf);display:flex;align-items:center;gap:4px;cursor:pointer;border:none;background:none;font-family:var(--fb)}
+.nl:hover,.nl.active{color:var(--tx);background:rgba(255,255,255,.04)}
+.ndrop{position:absolute;top:calc(100% + 10px);left:0;background:var(--surface);border:1px solid var(--bdm);border-radius:var(--rm);padding:8px;min-width:160px;opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity var(--tf),transform var(--tf),visibility var(--tf);box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.ni:hover .ndrop{opacity:1;visibility:visible;transform:translateY(0)}
+.ndrop a{display:block;padding:9px 14px;font-size:12px;color:var(--tx2);border-radius:var(--r);transition:color var(--tf),background var(--tf)}
+.ndrop a:hover{color:var(--tx);background:rgba(255,255,255,.04)}
+.hdr-acts{display:flex;align-items:center;gap:2px}
+.ibtn{width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:var(--rm);color:var(--tx2);transition:color var(--tf),background var(--tf);position:relative;cursor:pointer;border:none;background:none;font-family:var(--fb)}
+.ibtn:hover{color:var(--tx);background:rgba(255,255,255,.05)}
+.ibtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.cbadge{position:absolute;top:5px;right:5px;width:17px;height:17px;background:var(--ac);border-radius:50%;font-size:10px;font-weight:700;color:#fff;display:flex;align-items:center;justify-content:center;line-height:1}
+.hmb{display:flex}
+@media(min-width:1024px){.hmb{display:none}}
+
+/* ---- MOBILE MENU ---- */
+.mmenu{position:fixed;inset:0;z-index:1100;pointer-events:none;display:flex}
+.mmenu.open{pointer-events:all}
+.movl{position:absolute;inset:0;background:rgba(0,0,0,.75);opacity:0;transition:opacity var(--ts);backdrop-filter:blur(4px)}
+.mmenu.open .movl{opacity:1}
+.mpanel{position:relative;z-index:1;width:min(340px,88vw);height:100%;background:var(--surface);transform:translateX(-100%);transition:transform var(--ts);display:flex;flex-direction:column;overflow-y:auto;border-right:1px solid var(--bd)}
+.mmenu.open .mpanel{transform:translateX(0)}
+.mph{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--bd)}
+.mnav{flex:1;padding:20px 0}
+.mns{padding:0 20px;margin-bottom:28px}
+.mnlbl{font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--tx3);margin-bottom:14px}
+.mni{display:flex;align-items:center;padding:13px 0;font-size:15px;color:var(--tx2);border-bottom:1px solid var(--bd);transition:color var(--tf);cursor:pointer}
+.mni:hover{color:var(--tx)}
+.mni.parent{font-weight:500;color:var(--tx)}
+.msi{display:flex;padding:9px 0 9px 16px;font-size:13px;color:var(--tx3);transition:color var(--tf);cursor:pointer}
+.msi:hover{color:var(--tx2)}
+.mftr{padding:20px;border-top:1px solid var(--bd);font-size:13px;color:var(--tx3);line-height:1.8}
+
+/* ---- CART DRAWER ---- */
+.cdraw{position:fixed;inset:0;z-index:1100;display:flex;justify-content:flex-end;pointer-events:none}
+.cdraw.open{pointer-events:all}
+.covl{position:absolute;inset:0;background:rgba(0,0,0,.65);opacity:0;transition:opacity var(--ts);backdrop-filter:blur(4px)}
+.cdraw.open .covl{opacity:1}
+.cpanel{position:relative;z-index:1;width:min(420px,100vw);height:100%;background:var(--surface);transform:translateX(100%);transition:transform var(--ts);display:flex;flex-direction:column;border-left:1px solid var(--bd)}
+.cdraw.open .cpanel{transform:translateX(0)}
+.chead{display:flex;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:1px solid var(--bd)}
+.ctitle{font-family:var(--ff);font-size:22px;font-weight:500}
+.cbody{flex:1;overflow-y:auto;padding:16px 24px}
+.cempty{text-align:center;padding:60px 20px}
+.cempty svg{width:56px;height:56px;fill:none;stroke:currentColor;stroke-width:1;opacity:.25;margin:0 auto 16px}
+.cempty p{color:var(--tx3);font-size:14px;margin-bottom:24px}
+.citem{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--bd)}
+.cimg{width:72px;height:90px;border-radius:var(--r);overflow:hidden;flex-shrink:0;background:var(--s2)}
+.cimg img{width:100%;height:100%;object-fit:cover}
+.cinfo{flex:1;min-width:0}
+.cname{font-size:13px;font-weight:500;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmeta{font-size:11px;color:var(--tx3);margin-bottom:10px}
+.cctrl{display:flex;align-items:center;gap:10px}
+.qctl{display:flex;align-items:center;gap:6px;background:var(--s2);border-radius:var(--r);padding:2px 4px}
+.qbtn{width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--tx2);border-radius:4px;transition:color var(--tf),background var(--tf);cursor:pointer;border:none;background:none}
+.qbtn:hover{color:var(--tx);background:rgba(255,255,255,.06)}
+.qval{font-size:13px;font-weight:500;min-width:18px;text-align:center}
+.rmbtn{font-size:11px;color:var(--tx3);transition:color var(--tf);margin-left:auto;cursor:pointer;border:none;background:none}
+.rmbtn:hover{color:var(--ac)}
+.cprice{font-size:13px;font-weight:600;white-space:nowrap}
+.ccoupon{padding:14px 0;border-bottom:1px solid var(--bd)}
+.cirow{display:flex;gap:8px}
+.ifield{flex:1;background:var(--s2);border:1px solid var(--bdm);border-radius:var(--rm);padding:10px 14px;font-size:13px;color:var(--tx);outline:none;transition:border-color var(--tf)}
+.ifield:focus{border-color:var(--ac)}
+.ifield::placeholder{color:var(--tx3)}
+.csuccess{font-size:12px;color:#4caf7d;margin-top:8px;display:flex;align-items:center;gap:6px}
+.cerror{font-size:12px;color:#e55;margin-top:6px}
+.ctotals{padding:14px 0}
+.trow{display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:13px;color:var(--tx2)}
+.trow.disc{color:#4caf7d}
+.trow.final{font-size:15px;font-weight:700;color:var(--tx);border-top:1px solid var(--bdm);margin-top:8px;padding-top:14px}
+.cfoot{padding:14px 24px 24px;display:flex;flex-direction:column;gap:10px}
+
+/* ---- BUTTONS ---- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px;border-radius:var(--rm);font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;transition:background var(--tf),color var(--tf),transform var(--tf),opacity var(--tf);white-space:nowrap;cursor:pointer;border:none;font-family:var(--fb)}
+.btn:active{transform:scale(.98)}
+.btn-p{background:var(--ac);color:#fff}
+.btn-p:hover{background:var(--ach)}
+.btn-o{background:transparent;color:var(--tx2);border:1px solid var(--bdm)}
+.btn-o:hover{border-color:var(--bdl);color:var(--tx);background:rgba(255,255,255,.03)}
+.btn-gh{background:transparent;color:var(--tx2)}
+.btn-gh:hover{color:var(--tx)}
+.btn-gold{background:var(--gold);color:#000}
+.btn-gold:hover{filter:brightness(1.08)}
+.btn-sm{padding:9px 16px;font-size:11px}
+.btn-lg{padding:16px 32px;font-size:13px}
+.btn-fw{width:100%}
+
+/* ---- SEARCH ---- */
+.srch{position:fixed;inset:0;z-index:1200;background:rgba(8,7,6,.97);display:flex;flex-direction:column;padding:80px 20px 40px;opacity:0;visibility:hidden;transition:opacity var(--ts),visibility var(--ts)}
+.srch.open{opacity:1;visibility:visible}
+.sclose{position:absolute;top:20px;right:20px}
+.sfrm{max-width:600px;margin:0 auto;width:100%}
+.sinput{width:100%;background:transparent;border:none;border-bottom:1px solid var(--bdm);padding:16px 0;font-family:var(--ff);font-size:38px;font-weight:300;color:var(--tx);outline:none;letter-spacing:.02em}
+.sinput::placeholder{color:var(--tx3)}
+.shint{font-size:12px;color:var(--tx3);margin-top:14px;letter-spacing:.08em}
+.sresults{max-width:600px;margin:32px auto 0;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(min-width:640px){.sresults{grid-template-columns:repeat(3,1fr)}}
+
+/* ---- TOAST ---- */
+.tcon{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:9000;display:flex;flex-direction:column-reverse;gap:8px;pointer-events:none;width:min(360px,90vw)}
+.toast{background:var(--s3);border:1px solid var(--bdm);border-radius:var(--rm);padding:14px 18px;display:flex;align-items:center;gap:10px;font-size:13px;animation:tin .3s var(--ease) both;box-shadow:0 8px 28px rgba(0,0,0,.45)}
+.toast.success .ticon{color:#4caf7d}
+.toast.error .ticon{color:#e55}
+.toast.info .ticon{color:var(--ac)}
+@keyframes tin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+/* ---- MODALS ---- */
+.movlay{position:fixed;inset:0;z-index:1300;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;visibility:hidden;transition:opacity var(--ts),visibility var(--ts);backdrop-filter:blur(8px)}
+.movlay.open{opacity:1;visibility:visible}
+.modal{background:var(--surface);border:1px solid var(--bdm);border-radius:var(--rxl);padding:40px;width:min(440px,100%);transform:scale(.96);transition:transform var(--ts);max-height:90vh;overflow-y:auto;position:relative}
+.movlay.open .modal{transform:scale(1)}
+.mclose{position:absolute;top:18px;right:18px}
+.mtabs{display:flex;border-bottom:1px solid var(--bd);margin-bottom:28px}
+.mtab{flex:1;padding:12px 0;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--tx3);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;text-align:center;transition:all var(--tf)}
+.mtab.active{color:var(--tx);border-color:var(--ac)}
+.qvmodal{background:var(--surface);border:1px solid var(--bdm);border-radius:var(--rxl);width:min(800px,100%);overflow:hidden;display:grid;grid-template-columns:1fr 1fr;transform:scale(.96);transition:transform var(--ts);max-height:90vh}
+@media(max-width:600px){.qvmodal{grid-template-columns:1fr}}
+.movlay.open .qvmodal{transform:scale(1)}
+.qvimg{overflow:hidden;background:var(--s2)}
+.qvimg img{width:100%;height:100%;object-fit:cover;min-height:300px}
+.qvcnt{padding:32px;overflow-y:auto}
+
+/* ---- PAGE ---- */
+.page{display:none}
+.page.active{display:block}
+.con{max-width:1200px;margin:0 auto;padding:0 20px}
+@media(min-width:768px){.con{padding:0 36px}}
+@media(min-width:1024px){.con{padding:0 48px}}
+.sec{padding:72px 0}
+.sh{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:40px;gap:16px;flex-wrap:wrap}
+.sey{font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.st{font-family:var(--ff);font-size:clamp(28px,5vw,48px);font-weight:400;line-height:1.1;letter-spacing:-.01em}
+.st em{font-style:italic;color:var(--ac)}
+.sl{font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--tx2);display:flex;align-items:center;gap:6px;transition:color var(--tf);white-space:nowrap;cursor:pointer;border:none;background:none;font-family:var(--fb)}
+.sl:hover{color:var(--tx)}
+.sl svg{width:14px;height:14px;transition:transform var(--tf)}
+.sl:hover svg{transform:translateX(3px)}
+
+/* ---- HERO ---- */
+.hero{position:relative;height:calc(100svh - var(--ah) - var(--hh));min-height:520px;overflow:hidden;display:flex;align-items:flex-end;padding:60px 24px}
+@media(min-width:768px){.hero{padding:80px 64px}}
+.hbg{position:absolute;inset:0;background:var(--surface)}
+.hbg img{width:100%;height:100%;object-fit:cover;object-position:center top;opacity:.55}
+.hbg::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(8,7,6,.96) 0%,rgba(8,7,6,.55) 40%,rgba(8,7,6,.15) 80%,transparent 100%)}
+.hcnt{position:relative;z-index:1;max-width:720px}
+.hey{font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--ac);margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.hey::before{content:'';width:28px;height:1px;background:var(--ac)}
+.ht{font-family:var(--ff);font-size:clamp(52px,9.5vw,92px);font-weight:400;line-height:.96;letter-spacing:-.02em;margin-bottom:22px}
+.ht em{font-style:italic}
+.hsu{font-size:15px;color:var(--tx2);line-height:1.75;max-width:500px;margin-bottom:38px;font-weight:300;letter-spacing:.02em}
+.hact{display:flex;gap:14px;flex-wrap:wrap}
+
+/* ---- TICKER ---- */
+.tick{border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);overflow:hidden;padding:14px 0;background:var(--surface)}
+.ttrack{display:flex;white-space:nowrap;animation:tscroll 38s linear infinite}
+.titm{display:inline-flex;align-items:center;gap:12px;padding:0 32px;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--tx3);font-weight:500}
+.titm strong{color:var(--gold);font-weight:700}
+.tdot{width:4px;height:4px;border-radius:50%;background:var(--ac);flex-shrink:0}
+@keyframes tscroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ---- CATEGORY GRID ---- */
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(min-width:768px){.cg{grid-template-columns:repeat(4,1fr);gap:18px}}
+.cc{position:relative;aspect-ratio:3/4;border-radius:var(--rm);overflow:hidden;cursor:pointer}
+.cc:hover .ccimg{transform:scale(1.07)}
+.cc:hover .ccovl{opacity:1}
+.ccimg{width:100%;height:100%;object-fit:cover;transition:transform .65s var(--ease)}
+.ccovl{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,7,6,.88) 0%,rgba(8,7,6,.35) 50%,transparent 100%);opacity:.75;transition:opacity var(--ts)}
+.cclbl{position:absolute;bottom:18px;left:18px;right:18px;z-index:1}
+.ccn{font-family:var(--ff);font-size:22px;font-weight:500;margin-bottom:5px}
+.cca{font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--tx2);display:flex;align-items:center;gap:6px;transition:color var(--tf)}
+.cc:hover .cca{color:var(--ac)}
+
+/* ---- PRODUCT CARDS ---- */
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(min-width:768px){.pg{grid-template-columns:repeat(3,1fr);gap:20px}}
+@media(min-width:1100px){.pg{grid-template-columns:repeat(4,1fr)}}
+.pcard{cursor:pointer}
+.pmedia{position:relative;aspect-ratio:3/4;background:var(--s2);border-radius:var(--rm);overflow:hidden;margin-bottom:12px}
+.pimg{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.pcard:hover .pimg{transform:scale(1.04)}
+.povl{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,7,6,.5) 0%,transparent 50%);opacity:0;transition:opacity var(--tm)}
+.pcard:hover .povl{opacity:1}
+.pacts{position:absolute;bottom:12px;left:12px;right:12px;display:flex;gap:8px;opacity:0;transform:translateY(8px);transition:opacity var(--tm),transform var(--tm)}
+.pcard:hover .pacts{opacity:1;transform:translateY(0)}
+.ptag{position:absolute;top:10px;left:10px;font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;padding:4px 9px;border-radius:var(--r);z-index:2}
+.tnew{background:var(--ac);color:#fff}
+.tbest{background:var(--gold);color:#000}
+.tluxe{background:var(--s3);color:var(--gold);border:1px solid var(--goldd)}
+.tceleb{background:#1a0d1a;color:#d47de8;border:1px solid rgba(212,125,232,.25)}
+.wbtn{position:absolute;top:10px;right:10px;width:32px;height:32px;background:rgba(8,7,6,.72);border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:2;transition:background var(--tf);backdrop-filter:blur(4px);cursor:pointer;border:none}
+.wbtn:hover{background:var(--ac)}
+.wbtn svg{width:15px;height:15px;fill:none;stroke:#fff;stroke-width:1.6}
+.wbtn.on svg{fill:var(--ac);stroke:var(--ac)}
+.wbtn:hover svg{fill:#fff;stroke:#fff}
+.pname{font-size:13px;font-weight:500;letter-spacing:.02em;margin-bottom:4px}
+/* .pprice{font-family:var(--ff);font-size:17px;font-weight:500;color:var(--tx2)}  */
+.pprice{font-family:Arial,sans-serif;font-size:17px;font-weight:600;color:var(--tx2);font-variant-numeric:tabular-nums}
+
+
+/* ---- BRAND STORY ---- */
+.bstory{display:grid;gap:48px;align-items:center}
+@media(min-width:768px){.bstory{grid-template-columns:1fr 1fr}}
+.bsimg{aspect-ratio:4/5;border-radius:var(--rl);overflow:hidden;position:relative}
+.bsimg img{width:100%;height:100%;object-fit:cover}
+.bsimg::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--acd),transparent)}
+.story-full-img{aspect-ratio:16/9;background:#000}
+.story-full-img img{object-fit:contain}
+.bstxt p{font-size:15px;color:var(--tx2);line-height:1.8;margin-bottom:20px;font-weight:300}
+.bshl{font-family:var(--ff);font-size:22px;font-style:italic;color:var(--tx);font-weight:400;line-height:1.5;margin-bottom:28px;display:block}
+.svcs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:32px}
+.svc{background:var(--s2);border:1px solid var(--bd);border-radius:var(--rm);padding:16px;transition:border-color var(--tf)}
+.svc:hover{border-color:var(--bdm)}
+.svci{font-size:20px;margin-bottom:8px}
+.svcn{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.svcd{font-size:12px;color:var(--tx3);line-height:1.5}
+
+/* ---- PRESS ---- */
+.press{padding:32px 0;border-top:1px solid var(--bd);border-bottom:1px solid var(--bd)}
+.plbl{font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--tx3);text-align:center;margin-bottom:24px}
+.plogos{display:flex;align-items:center;justify-content:center;gap:40px;flex-wrap:wrap}
+/* .pname{font-family:var(--ff);font-size:20px;font-style:italic;font-weight:500;color:var(--tx3);letter-spacing:.04em;transition:color var(--tf);cursor:default} */
+.pname{font-family:Arial,sans-serif;font-size:18px;font-style:normal;font-weight:500;color:var(--tx2);letter-spacing:0;transition:color var(--tf);cursor:default}
+
+
+.pname:hover{color:var(--gold)}
+
+/* ---- NEWSLETTER ---- */
+.nl-sec{background:var(--surface);border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);padding:80px 20px;text-align:center}
+.nlti{font-family:var(--ff);font-size:clamp(32px,5vw,54px);font-weight:400;margin-bottom:12px}
+.nlti em{font-style:italic;color:var(--ac)}
+.nlsu{font-size:14px;color:var(--tx2);margin-bottom:32px;max-width:380px;margin-left:auto;margin-right:auto}
+.nlfrm{display:flex;max-width:420px;margin:0 auto}
+.nlinp{flex:1;background:var(--s2);border:1px solid var(--bdm);border-right:none;border-radius:var(--rm) 0 0 var(--rm);padding:13px 18px;font-size:13px;color:var(--tx);outline:none}
+.nlinp:focus{border-color:var(--ac)}
+.nlinp::placeholder{color:var(--tx3)}
+.nlbtn{background:var(--ac);color:#fff;border:none;border-radius:0 var(--rm) var(--rm) 0;padding:13px 24px;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background var(--tf);white-space:nowrap;font-family:var(--fb)}
+.nlbtn:hover{background:var(--ach)}
+.nlnote{font-size:11px;color:var(--tx3);margin-top:12px;letter-spacing:.04em}
+
+/* ---- FOOTER ---- */
+.ftr{padding:64px 0 40px;border-top:1px solid var(--bd)}
+.fg{display:grid;gap:40px;grid-template-columns:1fr 1fr;margin-bottom:48px}
+@media(min-width:768px){.fg{grid-template-columns:2fr 1fr 1fr 1fr}}
+.fbrand{grid-column:1/-1}
+@media(min-width:768px){.fbrand{grid-column:auto}}
+.flogo{font-family:var(--ff);font-size:30px;font-style:italic;font-weight:500;margin-bottom:16px;letter-spacing:.04em}
+.flogo span{color:var(--ac)}
+.ftag{font-size:13px;color:var(--tx3);line-height:1.7;max-width:280px;margin-bottom:18px}
+.fcon{font-size:13px;color:var(--tx3);line-height:1.8}
+.fcon a:hover{color:var(--tx2)}
+.fct{font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--tx2);margin-bottom:20px}
+.flinks{display:flex;flex-direction:column;gap:10px}
+.flink{font-size:13px;color:var(--tx3);transition:color var(--tf);cursor:pointer;border:none;background:none;text-align:left;font-family:var(--fb);padding:0}
+.flink:hover{color:var(--tx2)}
+.fsocs{display:flex;gap:10px;margin-top:22px}
+.fsoc{width:36px;height:36px;border-radius:50%;background:var(--s2);border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;font-size:13px;transition:background var(--tf),border-color var(--tf);text-decoration:none;color:var(--tx3)}
+.fsoc:hover{background:var(--s3);border-color:var(--bdm);color:var(--tx2)}
+.fbot{border-top:1px solid var(--bd);padding-top:24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.fcopy{font-size:12px;color:var(--tx3)}
+.fpols{display:flex;gap:20px}
+.fpol{font-size:12px;color:var(--tx3);transition:color var(--tf);cursor:pointer;border:none;background:none;font-family:var(--fb)}
+.fpol:hover{color:var(--tx2)}
+
+/* ---- SHOP PAGE ---- */
+.shophdr{padding:48px 0 24px;border-bottom:1px solid var(--bd)}
+.shopti{font-family:var(--ff);font-size:clamp(30px,5vw,52px);font-weight:400}
+.shopcnt{font-size:13px;color:var(--tx3);margin-top:6px}
+.fbar{display:flex;gap:8px;flex-wrap:wrap;padding:22px 0;align-items:center}
+.fchip{font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;padding:8px 16px;border-radius:var(--rf);border:1px solid var(--bdm);color:var(--tx3);cursor:pointer;transition:all var(--tf);white-space:nowrap;background:none;font-family:var(--fb)}
+.fchip:hover{border-color:var(--bdl);color:var(--tx2)}
+.fchip.act{background:var(--ac);border-color:var(--ac);color:#fff}
+.srt{background:var(--s2);border:1px solid var(--bdm);border-radius:var(--rm);padding:9px 14px;font-size:12px;color:var(--tx2);outline:none;cursor:pointer;margin-left:auto;font-family:var(--fb)}
+.srt option{background:var(--s2)}
+
+/* ---- PRODUCT DETAIL ---- */
+.pdinner{display:grid;gap:48px;padding:40px 0 80px}
+@media(min-width:768px){.pdinner{grid-template-columns:1.1fr 1fr;align-items:start}}
+.pmainimg{aspect-ratio:3/4;border-radius:var(--rl);overflow:hidden;background:var(--s2);margin-bottom:12px}
+.pmainimg img{width:100%;height:100%;object-fit:cover}
+.pthumbs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.pthumb{width:68px;height:84px;border-radius:var(--r);overflow:hidden;background:var(--s2);cursor:pointer;border:2px solid transparent;transition:border-color var(--tf);flex-shrink:0}
+.pthumb.on{border-color:var(--ac)}
+.pthumb img{width:100%;height:100%;object-fit:cover}
+.pbread{font-size:12px;color:var(--tx3);margin-bottom:20px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pbread a{transition:color var(--tf);cursor:pointer}
+.pbread a:hover{color:var(--tx2)}
+.pdname{font-family:var(--ff);font-size:clamp(28px,4vw,44px);font-weight:400;line-height:1.08;margin-bottom:12px}
+/* .pdprice{font-family:var(--ff);font-size:28px;font-weight:500;margin-bottom:20px} */
+.pdprice{font-family:Arial,sans-serif;font-size:28px;font-weight:600;margin-bottom:20px;font-variant-numeric:tabular-nums}
+
+.prat{display:flex;align-items:center;gap:8px;margin-bottom:20px}
+.stars{color:var(--gold);font-size:14px;letter-spacing:2px}
+.rstars{display:flex;gap:3px;color:var(--tx3)}
+.rstar{font-size:18px;color:var(--tx3);cursor:pointer;transition:color var(--tf),transform var(--tf)}
+.rstar.on{color:var(--gold)}
+.rstar:hover{transform:translateY(-1px)}
+.ratcnt{font-size:12px;color:var(--tx3)}
+.divider{height:1px;background:var(--bd);margin:22px 0}
+.olbl{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--tx2);margin-bottom:12px;display:flex;align-items:center;justify-content:space-between}
+.sglink{font-size:11px;color:var(--ac);letter-spacing:.04em;cursor:pointer;border:none;background:none;font-family:var(--fb)}
+.sopts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.sopt{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:1px solid var(--bdm);border-radius:var(--rm);font-size:12px;font-weight:500;cursor:pointer;transition:all var(--tf);color:var(--tx2)}
+.sopt:hover{border-color:var(--bdl);color:var(--tx)}
+.sopt.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.copts{display:flex;gap:10px;margin-bottom:22px;flex-wrap:wrap}
+.copt{width:28px;height:28px;border-radius:50%;cursor:pointer;border:2px solid transparent;transition:border-color var(--tf)}
+.copt.on{border-color:var(--tx)}
+.qtybox{margin-bottom:18px}
+.qtylbl{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--tx2);margin-bottom:10px}
+.qtyctrl{display:inline-flex;align-items:center;height:38px;border:1px solid var(--bdm);border-radius:var(--r);overflow:hidden;background:transparent}
+.qtyctrl button{width:38px;height:38px;color:var(--tx2);font-size:18px;border:none;background:transparent;transition:background var(--tf),color var(--tf)}
+.qtyctrl button:hover{background:rgba(255,255,255,.06);color:var(--tx)}
+.qtyctrl span{min-width:42px;text-align:center;font-size:14px;color:var(--tx);font-weight:500}
+.pcta{display:flex;gap:10px;margin-bottom:18px}
+.pcta .btn-p{flex:1}
+.wfbtn{width:50px;height:50px;display:flex;align-items:center;justify-content:center;border-radius:var(--rm);border:1px solid var(--bdm);transition:all var(--tf);cursor:pointer;background:none}
+.wfbtn:hover{border-color:var(--ac);background:var(--acd)}
+.wfbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5}
+.wfbtn.on svg{fill:var(--ac);stroke:var(--ac)}
+.pbadges{display:flex;gap:14px;flex-wrap:wrap;padding:18px 0;border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);margin-bottom:22px}
+.pbdg{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--tx3)}
+.pbdg svg{width:15px;height:15px;fill:none;stroke:var(--gold);stroke-width:1.5}
+.pdesc{font-size:14px;color:var(--tx2);line-height:1.8;margin-bottom:22px}
+.acc-item{border-bottom:1px solid var(--bd)}
+.acc-trg{width:100%;display:flex;align-items:center;justify-content:space-between;padding:15px 0;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--tx2);cursor:pointer;transition:color var(--tf);background:none;border:none;font-family:var(--fb)}
+.acc-trg:hover{color:var(--tx)}
+.acc-arrow{font-size:18px;transition:transform var(--tf)}
+.acc-cnt{overflow:hidden;max-height:0;transition:max-height .3s var(--ease)}
+.acc-cnt.open{max-height:300px}
+.acc-body{padding-bottom:18px;font-size:13px;color:var(--tx3);line-height:1.8}
+
+/* ---- CHECKOUT ---- */
+.cogi{display:grid;gap:40px}
+@media(min-width:1024px){.cogi{grid-template-columns:1fr 380px}}
+.costeps{display:flex;gap:0;margin-bottom:36px;border-bottom:1px solid var(--bd);padding-bottom:18px}
+.costep{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--tx3);padding-right:20px}
+.costep.act{color:var(--tx)}
+.costep.done{color:var(--gold)}
+.snum{width:24px;height:24px;border-radius:50%;background:var(--s2);border:1px solid var(--bdm);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}
+.costep.act .snum{background:var(--ac);border-color:var(--ac);color:#fff}
+.costep.done .snum{background:var(--gold);border-color:var(--gold);color:#000}
+.frow{display:grid;gap:14px;grid-template-columns:1fr;margin-bottom:14px}
+@media(min-width:480px){.frow.two{grid-template-columns:1fr 1fr}}
+.fg2{display:flex;flex-direction:column;gap:6px}
+.flbl{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--tx3)}
+.finp{background:var(--s2);border:1px solid var(--bdm);border-radius:var(--rm);padding:12px 14px;font-size:14px;color:var(--tx);outline:none;transition:border-color var(--tf);width:100%;font-family:var(--fb)}
+.finp:focus{border-color:var(--ac)}
+.finp::placeholder{color:var(--tx3)}
+.fsel{background:var(--s2);border:1px solid var(--bdm);border-radius:var(--rm);padding:12px 14px;font-size:14px;color:var(--tx);outline:none;width:100%;cursor:pointer;font-family:var(--fb)}
+.osum{background:var(--surface);border:1px solid var(--bd);border-radius:var(--rl);padding:28px;position:sticky;top:calc(var(--hh) + var(--ah) + 24px)}
+.osumti{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:22px;color:var(--tx2)}
+.oitem{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--bd)}
+.oiimg{width:56px;height:70px;border-radius:var(--r);overflow:hidden;background:var(--s2);flex-shrink:0;position:relative}
+.oiimg img{width:100%;height:100%;object-fit:cover}
+.oibadge{position:absolute;top:-6px;right:-6px;width:20px;height:20px;background:var(--s3);border-radius:50%;border:1px solid var(--bdm);font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.oinfo{flex:1}
+.oiname{font-size:13px;font-weight:500;margin-bottom:4px}
+.oimeta{font-size:11px;color:var(--tx3)}
+.oiprice{font-size:13px;font-weight:600;white-space:nowrap}
+
+/* ---- CONFIRM ---- */
+.oconf{text-align:center;padding:60px 20px;max-width:560px;margin:0 auto}
+.cficon{width:72px;height:72px;background:rgba(76,175,125,.1);border:1px solid rgba(76,175,125,.3);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 28px;font-size:28px}
+.cfti{font-family:var(--ff);font-size:42px;font-weight:400;margin-bottom:12px}
+.cfti em{font-style:italic;color:#4caf7d}
+.cfoid{font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);background:var(--goldd);border:1px solid rgba(196,164,107,.2);border-radius:var(--rf);padding:8px 20px;display:inline-block;margin-bottom:22px}
+.cfdesc{font-size:14px;color:var(--tx2);line-height:1.75;margin-bottom:36px}
+.cdlv{background:var(--s2);border:1px solid var(--bdm);border-radius:var(--rm);padding:20px;margin-bottom:28px}
+.cdlvlbl{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--tx3);margin-bottom:6px}
+.cdlvdate{font-family:var(--ff);font-size:22px;font-weight:500}
+.tsteps{display:flex;justify-content:center;margin:28px 0}
+.tstep{display:flex;flex-direction:column;align-items:center;flex:1;position:relative}
+.tstep:not(:last-child)::after{content:'';position:absolute;top:16px;left:calc(50% + 16px);right:calc(-50% + 16px);height:1px;background:var(--bdm)}
+.tstep.done::after{background:var(--ac)}
+.tdot2{width:32px;height:32px;border-radius:50%;background:var(--s2);border:1px solid var(--bdm);display:flex;align-items:center;justify-content:center;font-size:12px;margin-bottom:8px;position:relative;z-index:1}
+.tstep.done .tdot2{background:var(--ac);border-color:var(--ac);color:#fff}
+.tstep.act .tdot2{background:var(--s3);border-color:var(--ac)}
+.tlbl2{font-size:11px;color:var(--tx3);text-align:center;white-space:nowrap}
+.tstep.done .tlbl2{color:var(--tx2)}
+
+/* ---- ACCOUNT ---- */
+.acgrid{display:grid;gap:28px}
+@media(min-width:768px){.acgrid{grid-template-columns:240px 1fr}}
+.acsb{background:var(--surface);border:1px solid var(--bd);border-radius:var(--rl);padding:24px;height:fit-content}
+.acav{width:60px;height:60px;background:var(--acd);border:1px solid var(--ac);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--ff);font-size:24px;font-style:italic;color:var(--ac);margin-bottom:12px}
+.acname{font-weight:600;font-size:15px;margin-bottom:4px}
+.acemail{font-size:12px;color:var(--tx3)}
+.acnav{margin-top:22px;display:flex;flex-direction:column;gap:4px}
+.acni{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--rm);font-size:13px;color:var(--tx3);cursor:pointer;transition:all var(--tf);border:none;background:none;font-family:var(--fb);width:100%;text-align:left}
+.acni:hover{color:var(--tx2);background:rgba(255,255,255,.03)}
+.acni.on{color:var(--tx);background:var(--acd)}
+.acni.on .niico{color:var(--ac)}
+.niico{font-size:15px}
+.acsec{background:var(--surface);border:1px solid var(--bd);border-radius:var(--rl);padding:28px}
+.acsecti{font-family:var(--ff);font-size:22px;font-weight:500;margin-bottom:22px}
+.ocard{border:1px solid var(--bd);border-radius:var(--rm);overflow:hidden;margin-bottom:14px}
+.ochead{background:var(--s2);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ocid{font-size:13px;font-weight:700;letter-spacing:.06em}
+.ocdate{font-size:12px;color:var(--tx3)}
+.ocstbdg{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:var(--rf)}
+.st-conf{background:rgba(76,175,125,.1);color:#4caf7d;border:1px solid rgba(76,175,125,.2)}
+.st-ship{background:rgba(196,164,107,.1);color:var(--gold);border:1px solid rgba(196,164,107,.2)}
+.st-pend{background:var(--acd);color:var(--ac);border:1px solid rgba(200,57,93,.25)}
+.ocbody{padding:16px 20px}
+
+/* ---- TRACK PAGE ---- */
+.trkhero{text-align:center;margin-bottom:44px}
+.trkfrm{max-width:480px;margin:0 auto 44px;display:flex}
+.trkres{max-width:640px;margin:0 auto}
+
+/* ---- SCROLL REVEAL ---- */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .65s var(--ease),transform .65s var(--ease)}
+.rv.in{opacity:1;transform:translateY(0)}
+
+/* ---- BACK TO TOP ---- */
+.btt{position:fixed;bottom:80px;right:20px;width:44px;height:44px;background:var(--s3);border:1px solid var(--bdm);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:500;transition:all var(--tf);opacity:0;pointer-events:none;box-shadow:0 4px 16px rgba(0,0,0,.35);border:none}
+.btt.show{opacity:1;pointer-events:all}
+.btt:hover{background:var(--ac);transform:translateY(-2px)}
+.btt svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2}
+
+/* ---- MOBILE BOTTOM NAV ---- */
+.mbn{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:900;background:rgba(17,15,16,.96);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-top:1px solid var(--bd);padding:8px 0 calc(8px + env(safe-area-inset-bottom,0px))}
+@media(min-width:768px){.mbn{display:none}}
+.mbnbtn{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;color:var(--tx3);font-size:10px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;transition:color var(--tf);position:relative;cursor:pointer;border:none;background:none;font-family:var(--fb)}
+.mbnbtn:hover,.mbnbtn.on{color:var(--ac)}
+.mbnbtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5}
+.mbncbdg{position:absolute;top:4px;right:calc(50% - 20px);width:16px;height:16px;background:var(--ac);border-radius:50%;font-size:10px;font-weight:700;color:#fff;display:flex;align-items:center;justify-content:center}
+@media(max-width:767px){body{padding-bottom:calc(58px + env(safe-area-inset-bottom,0px))}}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="ld-logo">Sweet <span>Juliette</span></div>
+  <div style="position:relative;width:100px;height:1px">
+    <div class="ld-bar"></div>
+  </div>
+</div>
+
+<!-- ANNOUNCEMENT BAR -->
+<div class="abar">
+  <div class="atrack">
+    <span class="aitm">Free Shipping on orders above ₹5,000</span>
+    <span class="aitm">Handwoven Cruelty-Free Silk</span>
+    <span class="aitm">As Seen In Forbes Magazine</span>
+    <span class="aitm">Worn by Hollywood &amp; Bollywood Stars</span>
+    <span class="aitm">Use code WELCOME15 — 15% Off</span>
+    <span class="aitm">Custom Bespoke Orders Available</span>
+    <span class="aitm">VMA After Party Official Designer</span>
+    <span class="aitm">Free Shipping on orders above ₹5,000</span>
+    <span class="aitm">Handwoven Cruelty-Free Silk</span>
+    <span class="aitm">As Seen In Forbes Magazine</span>
+    <span class="aitm">Worn by Hollywood &amp; Bollywood Stars</span>
+    <span class="aitm">Use code WELCOME15 — 15% Off</span>
+    <span class="aitm">Custom Bespoke Orders Available</span>
+    <span class="aitm">VMA After Party Official Designer</span>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="hdr" id="hdr">
+  <div class="hdr-logo" onclick="go('home')">
+    <div class="logo-t">Sweet <span>Juliette</span></div>
+  </div>
+  <nav class="hdr-nav">
+    <div class="ni">
+      <button class="nl" onclick="go('shop','women')">Apparel <svg viewBox="0 0 24 24" style="width:11px;height:11px;stroke-width:2.5"><polyline points="6 9 12 15 18 9"/></svg></button>
+      <div class="ndrop">
+        <a onclick="go('shop','women')">Women</a>
+        <a onclick="go('shop','men')">Men</a>
+        <a onclick="go('shop','kids')">Kids</a>
+      </div>
+    </div>
+    <div class="ni">
+      <button class="nl" onclick="go('shop','accessories')">Accessories <svg viewBox="0 0 24 24" style="width:11px;height:11px;stroke-width:2.5"><polyline points="6 9 12 15 18 9"/></svg></button>
+      <div class="ndrop">
+        <a onclick="go('shop','acc-women')">Women</a>
+        <a onclick="go('shop','acc-men')">Men</a>
+        <a onclick="go('shop','acc-kids')">Kids</a>
+      </div>
+    </div>
+    <button class="nl" onclick="go('shop','pets')">Pets</button>
+    <button class="nl" onclick="go('shop','home-decor')">Home Decor</button>
+    <button class="nl" onclick="go('shop','celeb')">Celeb Style</button>
+    <button class="nl" onclick="go('shop','all')">Shop All</button>
+    <button class="nl" onclick="go('contact')">Contact</button>
+  </nav>
+  <div class="hdr-acts">
+    <button class="ibtn" onclick="openSearch()" aria-label="Search">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    </button>
+    <button class="ibtn" onclick="go('account')" aria-label="Account">
+      <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    </button>
+    <button class="ibtn" onclick="go('wishlist')" aria-label="Wishlist">
+      <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+    </button>
+    <button class="ibtn" onclick="openCart()" aria-label="Cart" style="position:relative">
+      <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      <span class="cbadge" id="cbadge" style="display:none">0</span>
+    </button>
+    <button class="ibtn hmb" onclick="openMM()" aria-label="Menu">
+      <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- MOBILE MENU -->
+<div class="mmenu" id="mmenu">
+  <div class="movl" onclick="closeMM()"></div>
+  <div class="mpanel">
+    <div class="mph">
+      <span style="font-family:var(--ff);font-style:italic;font-size:20px">Sweet <span style="color:var(--ac)">Juliette</span></span>
+      <button class="ibtn" onclick="closeMM()"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <nav class="mnav">
+      <div class="mns">
+        <div class="mnlbl">Collections</div>
+        <div class="mni parent" onclick="go('shop','all');closeMM()">Shop All</div>
+        <div class="mni parent" onclick="go('shop','women');closeMM()">Women's Apparel</div>
+        <div class="msi" onclick="go('shop','women');closeMM()">↳ Gowns &amp; Sets</div>
+        <div class="msi" onclick="go('shop','women');closeMM()">↳ Sarees</div>
+        <div class="mni parent" onclick="go('shop','men');closeMM()">Men's Apparel</div>
+        <div class="mni" onclick="go('shop','kids');closeMM()">Kids</div>
+        <div class="mni" onclick="go('shop','accessories');closeMM()">Accessories</div>
+        <div class="mni" onclick="go('shop','home-decor');closeMM()">Home Decor</div>
+        <div class="mni" onclick="go('shop','pets');closeMM()">Pets</div>
+        <div class="mni" onclick="go('shop','celeb');closeMM()" style="color:var(--ac)">✦ Celeb Style</div>
+      </div>
+      <div class="mns">
+        <div class="mnlbl">Account</div>
+        <div class="mni" onclick="go('account');closeMM()">My Account</div>
+        <div class="mni" onclick="go('wishlist');closeMM()">Wishlist</div>
+        <div class="mni" onclick="go('track');closeMM()">Track Order</div>
+        <div class="mni" onclick="go('contact');closeMM()">Contact Us</div>
+      </div>
+    </nav>
+    <div class="mftr">
+      <div>+91 96501 84270</div>
+      <div>wemakesamples@gmail.com</div>
+      <div style="margin-top:8px;font-size:11px">252, A/3, Gora Fashion Street, Shahpur Jat, New Delhi</div>
+    </div>
+  </div>
+</div>
+
+<!-- CART DRAWER -->
+<div class="cdraw" id="cdraw">
+  <div class="covl" onclick="closeCart()"></div>
+  <div class="cpanel">
+    <div class="chead">
+      <h2 class="ctitle">Your Cart</h2>
+      <button class="ibtn" onclick="closeCart()"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <div class="cbody" id="cbody"></div>
+    <div class="cfoot" id="cfoot" style="display:none">
+      <button class="btn btn-p btn-fw" onclick="go('checkout');closeCart()">Checkout — <span id="ctotal">₹0</span></button>
+      <button class="btn btn-o btn-fw" onclick="go('shop','all');closeCart()">Continue Shopping</button>
+    </div>
+  </div>
+</div>
+
+<!-- SEARCH OVERLAY -->
+<div class="srch" id="srch">
+  <button class="ibtn sclose" onclick="closeSearch()"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+  <div class="sfrm">
+    <input class="sinput" id="sinput" placeholder="Search collections…" oninput="doSearch(this.value)" onkeydown="if(event.key==='Escape')closeSearch()" />
+    <p class="shint">Try: "Gown", "Anarkali", "Saree", "Pyjama set", "Bow blouse"</p>
+  </div>
+  <div class="sresults" id="sres"></div>
+</div>
+
+<!-- QUICK VIEW MODAL -->
+<div class="movlay" id="qvovl" onclick="if(event.target===this)closeModal('qvovl')">
+  <div class="qvmodal" id="qvmod"></div>
+</div>
+
+<!-- AUTH MODAL -->
+<div class="movlay" id="authovl" onclick="if(event.target===this)closeModal('authovl')">
+  <div class="modal">
+    <button class="ibtn mclose" onclick="closeModal('authovl')"><svg viewBox="0 0 24 24" style="width:20px;height:20px;stroke-width:2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    <div class="mtabs">
+      <div class="mtab active" id="mtab-login" onclick="switchTab('login')">Sign In</div>
+      <div class="mtab" id="mtab-register" onclick="switchTab('register')">Join Us</div>
+    </div>
+    <div id="authForms">
+      <div id="loginFrm">
+        <h2 style="font-family:var(--ff);font-size:32px;font-weight:400;margin-bottom:6px">Welcome Back</h2>
+        <p style="font-size:13px;color:var(--tx3);margin-bottom:28px">Sign in to access your account</p>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div class="fg2"><label class="flbl">Email</label><input type="email" class="finp" id="lEmail" placeholder="your@email.com" /></div>
+          <div class="fg2"><label class="flbl">Password</label><input type="password" class="finp" id="lPwd" placeholder="••••••••" /></div>
+          <button class="btn btn-p btn-fw" style="margin-top:4px" onclick="doLogin()">Sign In</button>
+          <p style="font-size:12px;color:var(--tx3);text-align:center">Demo: enter any email + password</p>
+        </div>
+      </div>
+      <div id="regFrm" style="display:none">
+        <h2 style="font-family:var(--ff);font-size:32px;font-weight:400;margin-bottom:6px">Join Juliette</h2>
+        <p style="font-size:13px;color:var(--tx3);margin-bottom:28px">Create an account for exclusive access &amp; early drops</p>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div class="frow two">
+            <div class="fg2"><label class="flbl">First Name</label><input type="text" class="finp" id="rFirst" placeholder="First" /></div>
+            <div class="fg2"><label class="flbl">Last Name</label><input type="text" class="finp" id="rLast" placeholder="Last" /></div>
+          </div>
+          <div class="fg2"><label class="flbl">Email</label><input type="email" class="finp" id="rEmail" placeholder="your@email.com" /></div>
+          <div class="fg2"><label class="flbl">Password</label><input type="password" class="finp" id="rPwd" placeholder="Create a password" /></div>
+          <button class="btn btn-p btn-fw" style="margin-top:4px" onclick="doRegister()">Create Account</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SIZE GUIDE MODAL -->
+<div class="movlay" id="sgovl" onclick="if(event.target===this)closeModal('sgovl')">
+  <div class="modal" style="max-width:540px">
+    <button class="ibtn mclose" onclick="closeModal('sgovl')"><svg viewBox="0 0 24 24" style="width:20px;height:20px;stroke-width:2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    <h2 style="font-family:var(--ff);font-size:32px;font-weight:400;margin-bottom:8px">Size Guide</h2>
+    <p style="font-size:13px;color:var(--tx3);margin-bottom:22px">All measurements in centimetres. Our silk pieces are crafted with generous ease for comfort.</p>
+    <div style="overflow-x:auto">
+      <table style="width:100%;border-collapse:collapse;font-size:13px">
+        <thead><tr style="border-bottom:1px solid var(--bdm)">
+          <th style="text-align:left;padding:10px 0;color:var(--tx2);font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700">Size</th>
+          <th style="padding:10px 10px;color:var(--tx2);font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700">Bust</th>
+          <th style="padding:10px 10px;color:var(--tx2);font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700">Waist</th>
+          <th style="padding:10px 10px;color:var(--tx2);font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700">Hips</th>
+        </tr></thead>
+        <tbody id="sgtbl">
+          <tr style="border-bottom:1px solid var(--bd)"><td style="padding:12px 0;color:var(--tx2)">XS</td><td style="padding:12px 10px;color:var(--tx3)">81–84</td><td style="padding:12px 10px;color:var(--tx3)">62–66</td><td style="padding:12px 10px;color:var(--tx3)">88–92</td></tr>
+          <tr style="border-bottom:1px solid var(--bd)"><td style="padding:12px 0;color:var(--tx2)">S</td><td style="padding:12px 10px;color:var(--tx3)">85–89</td><td style="padding:12px 10px;color:var(--tx3)">67–72</td><td style="padding:12px 10px;color:var(--tx3)">93–97</td></tr>
+          <tr style="border-bottom:1px solid var(--bd)"><td style="padding:12px 0;color:var(--tx2)">M</td><td style="padding:12px 10px;color:var(--tx3)">90–95</td><td style="padding:12px 10px;color:var(--tx3)">73–78</td><td style="padding:12px 10px;color:var(--tx3)">98–103</td></tr>
+          <tr style="border-bottom:1px solid var(--bd)"><td style="padding:12px 0;color:var(--tx2)">L</td><td style="padding:12px 10px;color:var(--tx3)">96–102</td><td style="padding:12px 10px;color:var(--tx3)">79–85</td><td style="padding:12px 10px;color:var(--tx3)">104–110</td></tr>
+          <tr><td style="padding:12px 0;color:var(--tx2)">XL</td><td style="padding:12px 10px;color:var(--tx3)">103–110</td><td style="padding:12px 10px;color:var(--tx3)">86–93</td><td style="padding:12px 10px;color:var(--tx3)">111–118</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:12px;color:var(--tx3);margin-top:18px">For bespoke sizing, <a onclick="go('contact');closeModal('sgovl')" style="color:var(--ac);cursor:pointer">contact us</a> for custom measurements at no extra charge.</p>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="tcon" id="tcon"></div>
+<!-- BACK TO TOP -->
+<button class="btt" id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})"><svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg></button>
+
+<!-- ======================================================
+     PAGES
+     ====================================================== -->
+
+<!-- HOME -->
+<div class="page" id="page-home">
+  <section class="hero" id="hero">
+    <div class="hbg">
+      <img src="/photos/background2.jpg" alt="Sweet Juliette Silk Fashion" loading="eager" onerror="this.style.opacity=0" />
+    </div>
+    <div class="hcnt">
+      <div class="hey">New Collection 2025</div>
+      <h1 class="ht">Wear the<br><em>Extraordinary</em></h1>
+      <p class="hsu">Handwoven cruelty-free silk. Bespoke embroidery. Worn by Hollywood and Bollywood icons. Crafted for women who set the trends.</p>
+      <div class="hact">
+        <button class="btn btn-p btn-lg" onclick="go('shop','all')">Explore Collections</button>
+        <button class="btn btn-o btn-lg" onclick="go('contact')">Bespoke Orders</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="tick">
+    <div class="ttrack">
+      <span class="titm"><strong>Forbes</strong><span class="tdot"></span>Featured Designer</span>
+      <span class="titm"><strong>VMA After Parties</strong><span class="tdot"></span>Official Designer</span>
+      <span class="titm"><strong>Hollywood Icons</strong><span class="tdot"></span>Celebrity Favourite</span>
+      <span class="titm"><strong>Bollywood Stars</strong><span class="tdot"></span>Exclusive Collaborations</span>
+      <span class="titm"><strong>Sports Icons</strong><span class="tdot"></span>Bespoke Collections</span>
+      <span class="titm"><strong>Beauty Queens</strong><span class="tdot"></span>Worn on Stage</span>
+      <span class="titm"><strong>Cruelty-Free Silk</strong><span class="tdot"></span>Ethically Crafted</span>
+      <span class="titm"><strong>Forbes</strong><span class="tdot"></span>Featured Designer</span>
+      <span class="titm"><strong>VMA After Parties</strong><span class="tdot"></span>Official Designer</span>
+      <span class="titm"><strong>Hollywood Icons</strong><span class="tdot"></span>Celebrity Favourite</span>
+      <span class="titm"><strong>Bollywood Stars</strong><span class="tdot"></span>Exclusive Collaborations</span>
+      <span class="titm"><strong>Sports Icons</strong><span class="tdot"></span>Bespoke Collections</span>
+      <span class="titm"><strong>Beauty Queens</strong><span class="tdot"></span>Worn on Stage</span>
+      <span class="titm"><strong>Cruelty-Free Silk</strong><span class="tdot"></span>Ethically Crafted</span>
+    </div>
+  </div>
+
+  <section class="sec">
+    <div class="con">
+      <div class="sh rv">
+        <div><div class="sey">Browse by Category</div><h2 class="st">Explore the <em>Collections</em></h2></div>
+        <button class="sl" onclick="go('shop','all')">View All <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+      </div>
+      <div class="cg rv">
+        <div class="cc" onclick="go('shop','women')">
+          <img class="ccimg" src="/photos/Scarlet Red Gown.avif" alt="Women's Apparel" loading="lazy" onerror="this.src='/photos/Scarlet Red Gown.avif'" />
+          <div class="ccovl"></div>
+          <div class="cclbl"><div class="ccn">Apparel</div><div class="cca">Shop Now →</div></div>
+        </div>
+        <div class="cc" onclick="go('shop','accessories')">
+          <img class="ccimg" src="/photos/d1 copy flower.avif" alt="Accessories" loading="lazy" onerror="this.src='/photos/d1 copy flower.avif'" />
+          <div class="ccovl"></div>
+          <div class="cclbl"><div class="ccn">Accessories</div><div class="cca">Shop Now →</div></div>
+        </div>
+        <div class="cc" onclick="go('shop','home-decor')">
+          <img class="ccimg" src="/photos/Photoroom_20250920_175516 copy decore.avif" alt="Home Decor" loading="lazy" onerror="this.src='/photos/Photoroom_20250920_175516 copy decore.avif'" />
+          <div class="ccovl"></div>
+          <div class="cclbl"><div class="ccn">Home Décor</div><div class="cca">Shop Now →</div></div>
+        </div>
+        <div class="cc" onclick="go('shop','pets')">
+          <img class="ccimg" src="/photos/IMG_4630_heic dog.avif" alt="Pets" loading="lazy" onerror="this.src='/photos/IMG_4630_heic dog.avif'" />
+          <div class="ccovl"></div>
+          <div class="cclbl"><div class="ccn">Pets</div><div class="cca">Shop Now →</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div class="con">
+      <div class="sh rv">
+        <div><div class="sey">New Arrivals</div><h2 class="st">Our <em>Collections</em></h2></div>
+        <button class="sl" onclick="go('shop','all')">View All <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+      </div>
+      <div class="pg rv" id="homePG"></div>
+    </div>
+  </section>
+
+  <div class="press"><div class="con">
+    <div class="plbl">As Seen In &amp; Worn By</div>
+    <div class="plogos">
+      <span class="pname">Forbes</span>
+      <span class="pname">VMAs</span>
+      <span class="pname">Vogue India</span>
+      <span class="pname">Filmfare</span>
+      <span class="pname">Elle</span>
+      <span class="pname">Harper's Bazaar</span>
+    </div>
+  </div></div>
+
+  <section class="sec" style="background:var(--surface);border-top:1px solid var(--bd);border-bottom:1px solid var(--bd)">
+    <div class="con">
+      <div class="sh rv">
+        <div><div class="sey">Celebrity Picks</div><h2 class="st">Shop <em>Celeb Style</em></h2></div>
+        <button class="sl" onclick="go('shop','celeb')">View All <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+      </div>
+      <div class="pg rv" id="celebPG"></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="con">
+      <div class="bstory rv">
+        <div class="bsimg story-full-img">
+          <img src="/photos/new collection.jpeg" alt="Sweet Juliette Design Studio" loading="lazy" onerror="this.src=''" />
+        </div>
+        <div class="bstxt">
+          <div class="sey">Our Story</div>
+          <h2 class="st" style="margin-bottom:22px">Design is an <em>artform</em></h2>
+          <em class="bshl">"We don't follow trends — we set them."</em>
+          <p>At Sweet Juliette Design Studio, every piece is a celebration of craft, intention, and beauty. Our fashion division creates exclusive, custom-made apparel from handwoven cruelty-free silk — adorned with bespoke embroidery and digital prints.</p>
+          <p>Our designs have graced VMA after parties, the pages of Forbes, and been worn by Hollywood actors, Bollywood stars, sports legends, and beauty queens.</p>
+          <div class="svcs">
+            <div class="svc"><div class="svci">✦</div><div class="svcn">Bespoke Tailoring</div><div class="svcd">Made to measure, for your perfect fit</div></div>
+            <div class="svc"><div class="svci">◈</div><div class="svcn">Custom Embroidery</div><div class="svcd">Handcrafted textile &amp; print design</div></div>
+            <div class="svc"><div class="svci">◇</div><div class="svcn">Brand Identity</div><div class="svcd">Visionary design for global brands</div></div>
+            <div class="svc"><div class="svci">✧</div><div class="svcn">Cruelty-Free Silk</div><div class="svcd">Ethically sourced, premium quality</div></div>
+          </div>
+          <button class="btn btn-o" style="margin-top:28px" onclick="go('contact')">Get in Touch</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="nl-sec">
+    <div class="sey" style="margin-bottom:14px">Stay in the Know</div>
+    <h2 class="nlti">Join the <em>Inner Circle</em></h2>
+    <p class="nlsu">First access to new collections, exclusive offers, and behind-the-scenes stories.</p>
+    <form class="nlfrm" onsubmit="doNewsletter(event)">
+      <input type="email" class="nlinp" placeholder="your@email.com" required />
+      <button type="submit" class="nlbtn">Subscribe</button>
+    </form>
+    <p class="nlnote">No spam, ever. Use code WELCOME15 for 15% off your first order.</p>
+  </section>
+</div>
+
+<!-- SHOP -->
+<div class="page" id="page-shop">
+  <div class="shophdr"><div class="con">
+    <h1 class="shopti" id="shopti">All Collections</h1>
+    <p class="shopcnt" id="shopcnt">0 pieces</p>
+    <div class="fbar">
+      <button class="fchip act" data-f="all" onclick="setF('all',this)">All</button>
+      <button class="fchip" data-f="women" onclick="setF('women',this)">Women</button>
+      <button class="fchip" data-f="men" onclick="setF('men',this)">Men</button>
+      <button class="fchip" data-f="kids" onclick="setF('kids',this)">Kids</button>
+      <button class="fchip" data-f="accessories" onclick="setF('accessories',this)">Accessories</button>
+      <button class="fchip" data-f="home-decor" onclick="setF('home-decor',this)">Home Decor</button>
+      <button class="fchip" data-f="pets" onclick="setF('pets',this)">Pets</button>
+      <button class="fchip" data-f="celeb" onclick="setF('celeb',this)">Celeb Style</button>
+      <select class="srt" onchange="setSrt(this.value)">
+        <option value="">Featured</option>
+        <option value="price-asc">Price: Low → High</option>
+        <option value="price-desc">Price: High → Low</option>
+        <option value="az">Name A → Z</option>
+      </select>
+    </div>
+  </div></div>
+  <div class="con" style="padding-top:32px;padding-bottom:80px">
+    <div class="pg" id="shopPG"></div>
+  </div>
+</div>
+
+<!-- PRODUCT DETAIL -->
+<div class="page" id="page-product">
+  <div class="con" id="pdcnt"></div>
+</div>
+
+<!-- CHECKOUT -->
+<div class="page" id="page-checkout">
+  <div style="padding:40px 0 80px"><div class="con" id="cocnt"></div></div>
+</div>
+
+<!-- ACCOUNT -->
+<div class="page" id="page-account">
+  <div style="padding:40px 0 80px"><div class="con" id="accnt"></div></div>
+</div>
+
+<!-- WISHLIST -->
+<div class="page" id="page-wishlist">
+  <div class="con" style="padding:48px 0 80px">
+    <div class="sh"><div><div class="sey">Your Collection</div><h1 class="st">Wishlist</h1></div></div>
+    <div class="pg" id="wlPG"></div>
+  </div>
+</div>
+
+<!-- TRACK -->
+<div class="page" id="page-track">
+  <div style="padding:72px 0 80px"><div class="con">
+    <div class="trkhero">
+      <div class="sey">Order Tracking</div>
+      <h1 style="font-family:var(--ff);font-size:clamp(36px,6vw,62px);font-weight:400;margin-bottom:12px">Track Your <em style="font-style:italic;color:var(--ac)">Order</em></h1>
+      <p style="font-size:14px;color:var(--tx2);max-width:380px;margin:0 auto">Enter your order number to see real-time delivery status.</p>
+    </div>
+    <form class="trkfrm" onsubmit="doTrack(event)">
+      <input type="text" class="finp" id="trkinp" placeholder="Order number (e.g. SJ-2025-4291)" style="border-radius:var(--rm) 0 0 var(--rm);border-right:none;flex:1" />
+      <button type="submit" class="btn btn-p" style="border-radius:0 var(--rm) var(--rm) 0;white-space:nowrap">Track Order</button>
+    </form>
+    <div class="trkres" id="trkres" style="display:none"></div>
+  </div></div>
+</div>
+
+<!-- CONTACT -->
+<div class="page" id="page-contact">
+  <div class="con" style="padding:56px 0 80px;max-width:640px">
+    <div class="sey">Get In Touch</div>
+    <h1 class="st" style="margin-bottom:32px">Contact <em>Us</em></h1>
+    <div style="display:grid;gap:16px;margin-bottom:36px">
+      <div style="background:var(--surface);border:1px solid var(--bd);border-radius:var(--rl);padding:24px;display:flex;gap:16px">
+        <div style="font-size:22px">📍</div>
+        <div><div style="font-weight:600;margin-bottom:6px;font-size:14px">Studio</div><div style="font-size:13px;color:var(--tx2);line-height:1.7">252, A/3, Gora Fashion Street<br>Shahpur Jat, New Delhi, India</div></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <div style="background:var(--surface);border:1px solid var(--bd);border-radius:var(--rl);padding:24px">
+          <div style="font-size:22px;margin-bottom:10px">📞</div>
+          <div style="font-weight:600;margin-bottom:6px;font-size:14px">Phone</div>
+          <a href="tel:+919650184270" style="font-size:13px;color:var(--ac)">+91 96501 84270</a>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--bd);border-radius:var(--rl);padding:24px">
+          <div style="font-size:22px;margin-bottom:10px">✉️</div>
+          <div style="font-weight:600;margin-bottom:6px;font-size:14px">Email</div>
+          <a href="mailto:wemakesamples@gmail.com" style="font-size:13px;color:var(--ac);word-break:break-all">wemakesamples@gmail.com</a>
+        </div>
+      </div>
+    </div>
+    <div style="background:var(--surface);border:1px solid var(--bd);border-radius:var(--rl);padding:32px">
+      <h3 style="font-family:var(--ff);font-size:24px;font-weight:400;margin-bottom:22px">Send a Message</h3>
+      <form onsubmit="doContact(event)" style="display:flex;flex-direction:column;gap:14px">
+        <div class="frow two">
+          <div class="fg2"><label class="flbl">Name</label><input type="text" class="finp" placeholder="Your name" required /></div>
+          <div class="fg2"><label class="flbl">Phone</label><input type="tel" class="finp" placeholder="+91" /></div>
+        </div>
+        <div class="fg2"><label class="flbl">Email</label><input type="email" class="finp" placeholder="your@email.com" required /></div>
+        <div class="fg2"><label class="flbl">Subject</label>
+          <select class="fsel"><option>General Enquiry</option><option>Bespoke Order</option><option>Return / Exchange</option><option>Brand Collaboration</option><option>Press</option></select>
+        </div>
+        <div class="fg2"><label class="flbl">Message</label><textarea class="finp" rows="4" placeholder="Tell us about your dream outfit…" required style="resize:vertical"></textarea></div>
+        <button type="submit" class="btn btn-p">Send Message</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="ftr" id="ftr">
+  <div class="con">
+    <div class="fg">
+      <div class="fbrand">
+        <div class="flogo">Sweet <span>Juliette</span></div>
+        <p class="ftag">Luxury handwoven silk fashion. Worn by Hollywood &amp; Bollywood icons. As seen in Forbes.</p>
+        <div class="fcon">
+          <div>+91 96501 84270</div>
+          <div><a href="mailto:wemakesamples@gmail.com">wemakesamples@gmail.com</a></div>
+          <div style="margin-top:4px;font-size:12px">252, A/3, Gora Fashion Street, Shahpur Jat, New Delhi</div>
+        </div>
+        <div class="fsocs">
+          <a href="#" class="fsoc">Ig</a>
+          <a href="#" class="fsoc">Fb</a>
+          <a href="#" class="fsoc">Pt</a>
+          <a href="#" class="fsoc">Tk</a>
+        </div>
+      </div>
+      <div>
+        <div class="fct">Shop</div>
+        <div class="flinks">
+          <button class="flink" onclick="go('shop','women')">Women's Apparel</button>
+          <button class="flink" onclick="go('shop','men')">Men's Apparel</button>
+          <button class="flink" onclick="go('shop','kids')">Kids</button>
+          <button class="flink" onclick="go('shop','accessories')">Accessories</button>
+          <button class="flink" onclick="go('shop','home-decor')">Home Decor</button>
+          <button class="flink" onclick="go('shop','celeb')">Celeb Style</button>
+        </div>
+      </div>
+      <div>
+        <div class="fct">Account</div>
+        <div class="flinks">
+          <button class="flink" onclick="go('account')">My Account</button>
+          <button class="flink" onclick="go('track')">Track Order</button>
+          <button class="flink" onclick="go('wishlist')">Wishlist</button>
+          <button class="flink" onclick="openCart()">Cart</button>
+        </div>
+      </div>
+      <div>
+        <div class="fct">Help</div>
+        <div class="flinks">
+          <button class="flink" onclick="go('contact')">Contact Us</button>
+          <button class="flink">Shipping Policy</button>
+          <button class="flink">Refund Policy</button>
+          <button class="flink">Privacy Policy</button>
+          <button class="flink">Terms &amp; Conditions</button>
+          <button class="flink" onclick="openModal('sgovl')">Size Guide</button>
+        </div>
+      </div>
+    </div>
+    <div class="fbot">
+      <span class="fcopy">© 2025 Sweet Juliette Design Studio. All rights reserved.</span>
+      <div class="fpols">
+        <button class="fpol">Privacy</button>
+        <button class="fpol">Terms</button>
+        <button class="fpol">Cookies</button>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- MOBILE BOTTOM NAV -->
+<nav class="mbn">
+  <button class="mbnbtn" id="mbn-home" onclick="go('home')"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Home</button>
+  <button class="mbnbtn" id="mbn-shop" onclick="go('shop','all')">
+    <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 001.95-1.57l1.65-9.43H5.12"/></svg>
+    Shop
+    <span class="mbncbdg" id="mcbdg" style="display:none">0</span>
+  </button>
+  <button class="mbnbtn" id="mbn-search" onclick="openSearch()"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>Search</button>
+  <button class="mbnbtn" id="mbn-wishlist" onclick="go('wishlist')"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>Saved</button>
+  <button class="mbnbtn" id="mbn-account" onclick="go('account')"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Account</button>
+</nav>
+
+<script>
+// ================================================================
+// SWEET JULIETTE — E-COMMERCE SPA ENGINE
+// ================================================================
+
+// ── PRODUCT CATALOG ──────────────────────────────────────────────
+const P = [
+  
+
+  {id:1, name:"Enchante Gown",       price:22000,     cat:"women",      tag:"",   desc:"Hand embroidered with pearls",         sizes:["XS","S","M","L","XL"], colors:["#c8395d","#1a1a2e","#f5ede8"], img:"/photos/Enchante Gown.png",images:["/photos/card39.png","/photos/card39.1.png"], material:"Georgette"},
+  {id:2, name:"Celestia Gown",       price:25000,     cat:"women",      tag:"",   desc:"Hand embroidered with moonstone crystal,glass beads and bugle beads",         sizes:["XS","S","M","L","XL"], colors:["#c8395d","#1a1a2e","#f5ede8"], img:"/photos/celestia Gown.png",images:["/photos/cart40.png","/photos/card40.1.png","/photos/card61.png"], material:"Chiffon"},
+  {id:3, name:"Aeriella Gown ",      price:18500,     cat:"women",      tag:"",   desc:"Hand embroidered with pearls sequins dabka and bugle beads ",         sizes:["XS","S","M","L","XL"], colors:["#c8395d","#1a1a2e","#f5ede8"], img:"/photos/Aerielle Gown.png",images:["/photos/card41.png","/photos/card41.1.png","/photos/card62.png"], material:"Georgette"},
+  {id:4, name:"Bleuette Gown",       price:32000,     cat:"women",      tag:"",   desc:"Hand embroidered with swarosvkis heart charms,sequins and bugle beads ",         sizes:["XS","S","M","L","XL"], colors:["#c8395d","#1a1a2e","#f5ede8"], img:"/photos/Bleuette.png",images:["/photos/card42.png","/photos/card42.1.png "], material:"Tulle "},
+  {id:5, name:"Frostine Gown",       price:16000,     cat:"women",      tag:"",   desc:"",         sizes:["XS","S","M","L","XL"], colors:["#c8395d","#1a1a2e","#f5ede8"], img:"/photos/frostine.png",images:["/photos/card43.png","/photos/cart43.1.png"], material:"Lycra"},
+  {id:6, name:"Zivara Gown",         price:34500,     cat:"women",      tag:"",   desc:"Hand embroidered with dabka,golden zardosi,sequins sawarosvkis,glass beads and bugle beads",         sizes:["XS","S","M","L","XL"], colors:["#c8395d","#1a1a2e","#f5ede8"], img:"/photos/zivara gown .png" ,images:["/photos/card44.png","/photos/card44.1.png"], material:"Dutchess satin "},
+  {id:7, name:"Orlisse Gown ",       price:18000,     cat:"women",      tag:"",   desc:" Hand embroidered with dabka,golden zardosi,sequins, beads and bugle beads",         sizes:["XS","S","M","L","XL"], colors:["#c8395d","#1a1a2e","#f5ede8"], img:"/photos/orlisse gown .png",images:["/photos/card45.png","/photos/card45.1.png"], material:"Georgette"},
+  {id:8, name:"Dewmint Gown",        price:28000,     cat:"women",      tag:"",   desc:"Hand embroidered with sequins and bugle beads",         sizes:["XS","S","M","L","XL"], colors:["#c8395d","#1a1a2e","#f5ede8"], img:"/photos/Dewmint Gown.png",images:["/photos/card46.png","/photos/card46.1.png"], material:"Satin"},
+  {id:9, name:"Roseline Gown",       price:16000,     cat:"women",      tag:"",   desc:"",         sizes:["XS","S","M","L","XL"], colors:["#c8395d","#1a1a2e","#f5ede8"], img:"/photos/Roseline gown.png",images:["/photos/card47.png"], material:"Georgette"},
+  {id:10, name:"Pink Amethyst Gown", price:24000,     cat:"women",      tag:"",   desc:"Hand embroidered with dabka,golden zardosi,sequins bugle beads",         sizes:["XS","S","M","L","XL"], colors:["#c8395d","#1a1a2e","#f5ede8"], img:"/photos/Pink amethyst Gown.png",images:["/photos/card48.png","/photos/card48.1.png"], material:"Georgette"},
+  {id:11, name:"Astielle Gown ",     price:26000,     cat:"women",      tag:"",   desc:"",         sizes:["XS","S","M","L","XL"], colors:["#c8395d","#1a1a2e","#f5ede8"], img:"/photos/Astrielle Gown.png",images:["/photos/card49.png","/photos/card49.1.png"], material:"Georgette"},
+  {id:12, name:"Rosetta Gown ",      price:28000,     cat:"women",      tag:"",   desc:"Hand embroidered with sawarosvkis,sequines and bugle beads",         sizes:["XS","S","M","L","XL"], colors:["#c8395d","#1a1a2e","#f5ede8"], img:"/photos/Rosetta Gown.png",images:["/photos/card50.png","/photos/card50.1.png"], material:"Georgette"},
+  {id:13, name:"Dark Bloom Gown",    price:42000,     cat:"women",      tag:"",   desc:"Hand embroidered with pearls, sawarosvkis,sequins glass beads and bugle beads",         sizes:["XS","S","M","L","XL"], colors:["#c8395d","#1a1a2e","#f5ede8"], img:"/photos/Dark Bloom gown.png",images:["/photos/card51.png","/photos/card51.1.png"], material:"Dutchess Satin"},
+  {id:14, name:"Nightfall Gown",     price:22000,     cat:"women",      tag:"",   desc:"Hand embroidered with dabka golden  zardosi,sequins threadwork and bugle beads",         sizes:["XS","S","M","L","XL"], colors:["#c8395d","#1a1a2e","#f5ede8"], img:"/photos/Nightfall Gown.png",images:["/photos/card52.png","/photos/card52.1.png"], material:"Crepe"},
+  {id:15, name:"Aurelle Gown",       price:20000,     cat:"women",      tag:"",   desc:"Hand embroidered with,sequins ,glass beads and bugle beads",         sizes:["XS","S","M","L","XL"], colors:["#c8395d","#1a1a2e","#f5ede8"], img:"/photos/Aurelle Gown.png",images:["/photos/card53.png","/photos/card53.1.png"], material:"Dutchess Satin"},
+  {id:16, name:"Merlot Knot Gown",   price:16000,     cat:"women",      tag:"",   desc:"",         sizes:["XS","S","M","L","XL"], colors:["#c8395d","#1a1a2e","#f5ede8"], img:"/photos/Merlot Knot Gown.png",images:["/photos/card54.png","/photos/card54.1.png"], material:"Dutchess Satin"},
+  {id:17, name:"Black Cherry Gown",  price:18000,     cat:"women",      tag:"",   desc:"Hand embroidered with ,sequins,glass beads and bugle beads",         sizes:["XS","S","M","L","XL"], colors:["#c8395d","#1a1a2e","#f5ede8"], img:"/photos/Black cherry Gown.png",images:["/photos/card55.png","/photos/card55.1.png"], material:"Georgette"},
+  {id:18, name:"Elara Gown",         price:18000,     cat:"women",      tag:"",   desc:"",         sizes:["XS","S","M","L","XL"], colors:["#c8395d","#1a1a2e","#f5ede8"], img:"/photos/Elara Gown.png",images:["/photos/card56.png","/photos/card56.1.png"], material:"Georgette"},
+  {id:19, name:"Blossom Dress",      price:36000,     cat:"women",      tag:"",   desc:"Hand embroidered with bugle beads glass beads and sequins",         sizes:["XS","S","M","L","XL"], colors:["#c8395d","#1a1a2e","#f5ede8"], img:"/photos/Blossom Dress.png",images:["/photos/card57.png","/photos/card57.1.png"], material:"Dutchess Satin"},
+  {id:20, name:"Petunia Gown",       price:16000,     cat:"women",      tag:"",   desc:"",         sizes:["XS","S","M","L","XL"], colors:["#c8395d","#1a1a2e","#f5ede8"], img:"/photos/petunia Gown.png",images:["/photos/card58.png","/photos/card58.1.png"], material:"Georgette"},
+  {id:21, name:"Obsidian Gown",      price:28000,     cat:"women",      tag:"",   desc:"Hand embroidered with,sequins sawarosvkis,",         sizes:["XS","S","M","L","XL"], colors:["#c8395d","#1a1a2e","#f5ede8"], img:"/photos/obsidian Gown.png",images:["/photos/card59.png","/photos/card59.1.png"], material:"Georgette"},
+  {id:22, name:"Starry Night Gown",  price:18500,      cat:"women",     tag:"",   desc:"Hand embroidered with ,sequins beads and sawarosvkis",         sizes:["XS","S","M","L","XL"], colors:["#c8395d","#1a1a2e","#f5ede8"], img:"/photos/Starry Night Gown.png",images:["/photos/card60.png","/photos/card60.1.png"], material:"Georgette and Mesh"},
+
+  {id:23, name:"Vixen Skirt Set",         price:12000, cat:"women",      tag:"",   desc:"Crafted in fluid georgette, the Vixen Skirt Set features a sleek hand embroidered blouse adorned with floral pearl and sequins motifs, with a concealed side zipper, paired with a softly flared and embroidered godet skirt for graceful movement. Minimal yet refined, this ensemble is designed for contemporary festivities. .",         sizes:["XS","S","M","L","XL"], colors:["#c8395d","#1a1a2e","#f5ede8"], img:"/photos/vixen skirt set.avif",images:["/photos/cart1.avif"], material:"Crafted in fluid georgette with hand embroidered floral pearl and sequin motifs. Dry clean only."},
+  {id:24, name:"Elara Anarkali Set",       price:16000, cat:"women",      tag:"",        desc:"Elara Anarkali Set is crafted in georgette, this sharara set is all about delicate detail and gentle movement. The kurti features a fully hand-embroidered yoke, adorned with pearls, sequins, bugle beads, and crystal accents that shimmer subtly rather than overpower. A sheer net choker dupatta with matching embroidery completes the look, adding an airy, romantic finish. Thoughtful details like pearl-and-sequin embroidered straps and a concealed side zipper keep the silhouette clean and effortless..",         sizes:["XS","S","M","L","XL"], colors:["#8b6f47","#c8395d","#2c2c54"], img:"/photos/Elara Anarkali Set.avif",images:["/photos/cart2.avif","/photos/cart2.1.avif"]},
+  {id:25, name:"Angelique Gown",           price:11500, cat:"women",      tag:"",           desc:"The Angelique Gown is designed to feel weightless yet striking. The shoulders bloom with delicate angel-wing embroidery, hand-detailed using pearls, bugle beads, sequins, and crystal accents that catch the light with every movement. Gentle ruching across the yoke adds depth and shape, creating a flattering, sculpted silhouette. The gown is padded for support and finished with a concealed side zipper for a seamless fit—letting the craftsmanship remain the focus..",                   sizes:["XS","S","M","L"],       colors:["#e8c4b8","#2c2c54","#1a1a1a"], img:"/photos/Angelique Gown.avif",images:["/photos/cart3.avif"]},
+  {id:26, name:"Velaria Gown",             price:12000, cat:"women",      tag:"",           desc:"The Velaria Gown is a study in movement and colour. Hand-dyed in georgette in layered shades of pink and purple, the gown features fine ruching across the bodice, creating gentle texture and depth. The Moroccan-style sleeves add fluidity and drama, framing the silhouette with effortless grace.Thoughtfully padded for comfort and structure, the gown is finished with a concealed back zipper to keep the look clean and seamless. Designed for evenings that call for quiet impact, Velaria balances softness with presence—timeless, romantic, and distinct. ", sizes:["XS","S","M","L","XL"], colors:["#1a0a12","#2c2c54","#c8395d"], img:"/photos/Velaria Gown.avif",images:["/photos/cart4.avif"]},
+  {id:27, name:"Rosette Gown",             price:19500, cat:"women",      tag:"",       desc:"The Rosette Gown is a delicate celebration of pink tones and fine craftsmanship. The bodice is fully hand-embroidered with pearls, placed in graceful vertical lines that frame the neckline and shoulders beautifully. The sheer yoke adds lightness, while the pearl detailing brings subtle structure and shine.Flowing into a softly pleated skirt, the gown moves with ease and quiet drama.  Thoughtfully padded for comfort and support, it features a concealed side zipper to maintain its clean, seamless silhouette. Designed for moments that call for understated glamour, Rosette feels timeless yet tender",sizes:["XS","S","M","L","XL"], colors:["#c8395d","#f5ede8","#8b1a2e"], img:"/photos/Rosette Gown.avif",images:["/photos/cart5.avif"]},
+  {id:28, name:"Moonveil Gown",            price:12999, cat:"women",      tag:"",           desc:"The Moonveil Gown is soft, romantic, and quietly striking. Crafted in an ivory hue, the bodice features gentle ruching adorned with hand-embroidered floral details, accented with blush and white pearls for a subtle, luminous finish. ",         sizes:["XS","S","M","L"],       colors:["#f5ede8","#c4a46b","#e8c4b8"], img:"/photos/Moonveil Gown.png",images:["/photos/cart6.avif","/photos/cart6.1.avif"]},
+  {id:29, name:"Aurora Sharara Set",       price:19500, cat:"women",      tag:"",       desc:"Aurora Sharara Set feels like a soft glow at golden hour. Crafted in blush pink georgette, this sharara set is all about delicate detail and gentle movement. The kurti features a fully hand-embroidered yoke, adorned with pearls, sequins, bugle beads, and crystal accents that shimmer subtly rather than overpower.The layered sharara flows beautifully with an elasticated waist for comfort, while the detachable embroidered belt adds structure when you want it. It also features detachable balloon sleeves. A sheer net choker dupatta with matching embroidery completes the look, adding an airy, romantic finish. Thoughtful details like pearl-and-sequin embroidered straps and a concealed side zipper keep the silhouette clean and effortless.",             sizes:["XS","S","M","L","XL"], colors:["#c8395d","#8b6f47","#2c2c54"], img:"/photos/Aurora Sharara Set.avif",images:["/photos/cart7.avif","/photos/cart7.1.avif"]},
+  {id:30, name:"Pistelle Sharara Set",     price:16000, cat:"women",      tag:"",           desc:" Pistelle Sharara Set crafted in georgette, featuring a softly structured kurti with a concealed side zipper for a seamless fit. The sharara comes with an elasticated waistband for comfort and effortless movement.The look is elevated with a detachable hand-embroidered belt, detailed with pearls, sequins, bugle beads, and crystal accents. Delicate pearl and sequin-embroidered straps add a refined highlight to the kurti.Paired with a choker-style net dupatta, adorned with floral embroidered motifs and matching hand embroidery, this ensemble balances grace with modern festive appeal—perfect for intimate celebrations and statement evenings.",                                     sizes:["XS","S","M","L","XL"], colors:["#1a1a2e","#c8395d","#8b6f47"], img:"/photos/Pistelle Sharara Set.avif",images:["/photos/cart8.avif"]},
+  {id:31, name:"Ivory Empress Jumpsuit",   price:14000, cat:"women",      tag:"",           desc:"The Ivory Empress Jumpsuit georgette jumpsuit features a structured silhouette with a concealed side zipper for a clean finish. Drapes falling from the shoulder are detailed with hand embroidery, highlighted using dabka, sequins, bugle beads, and Swarovski crystals along the shoulder path.The design includes embroidered pockets, adding a refined yet functional detail. A detachable ruffle belt, embroidered with bugle beads and sequins, defines the waist and completes the look. Designed for statement evenings and festive occasions, this piece balances craftsmanship with modern styling.",                 sizes:["XS","S","M","L","XL"], colors:["#f5ede8","#c4a46b","#c8395d"], img:"/photos/Ivory Empress Jumpsuit .avif",images:["/photos/cart9.avif","/photos/cart9.1.avif","/photos/cart9.2.avif"]},
+  {id:32,name:"Nooré Skirt Set",          price:10500, cat:"women",      tag:"",           desc:"Crafted in fluid georgette, the Nooré Skirt Set features a sleek blouse with a concealed side zipper, paired with a softly flared godet skirt for graceful movement. The look is completed with a ruffle shrug, adding a modern, layered touch to the silhouette. Minimal yet refined, this ensemble is designed for contemporary festivities. ",     sizes:["XS","S","M","L","XL"], colors:["#e8c4b8","#c8395d","#2c2c54"], img:"/photos/Noore .avif",images:["/photos/cart10.avif","/photos/cart10.1.avif","/photos/cart10.2.avif"]},
+  {id:33,name:"Gulzari Drape Saree",      price:14000, cat:"women",      tag:"",           desc:"The Gulzari Drape Saree blends brocade elegance with modern fluidity. The padded blouse features a concealed side zipper, while the saree is crafted in silk crepe with soft ruffles all around. Hand embellished with golden Swarovski crystals it adds a radiant festive glow. A refined, luxe ensemble perfect for statement celebrations.",                           sizes:["Free Size"],colors:["#c8395d","#8b6f47","#2c2c54"], img:"/photos/Gulzari Drape Saree.avif",images:["/photos/cart11.avif","/photos/cart11.1.avif"]},
+  {id:34,name:"Phoolpari Drape Saree",    price:16500, cat:"women",      tag:"",           desc:"Step into a world of soft glamour with the Phoolpari Drape Saree, a dreamy pre-draped silhouette crafted for effortless festive elegance. The saree skirt features a side concealed zipper for a clean, secure fit and is paired with a beautifully hand-embroidered belt adorned with delicate roses and butterflies, adding a whimsical, feminine charm.The tie-back blouse complements the look with intricate embroidery across the blouse and pallu, brought to life with shimmering sequins, pearls, bugle beads, bass beads, and crystals. Each element is meticulously placed to create a radiant yet refined finish.A standout feature of this ensemble is the constructed and pleated sleeve in pure organza, adding structure, volume, and a couture-inspired touch. Lightweight, graceful, and easy to wear, the Phoolpari Drape Saree is designed for those who love modern drapes with handcrafted detailing.Perfect for celebrations, cocktails, and festive evenings—this piece blends comfort, charm, and craftsmanship in every fold.",                       sizes:["Free Size"],            colors:["#c8395d","#f5ede8","#8b6f47"], img:"/photos/phoolpari Drape.avif",images:["/photos/cart12.avif","/photos/cart12.1.avif"]},
+  {id:35,name:"Gul Bahar Sharara Set",    price:19500, cat:"women",      tag:"",       desc:"Step into festive elegance with our , designed for a playful yet sophisticated celebration look. The sharara features two flowing layers with a beautifully hand-embroidered joint, adorned with delicate pearls, bugle beads, and crystals, creating a soft shimmer as you move. The kurti is crafted with embroidered straps and a detachable belt, paired with a floral hand-embroidered cape that adds a whimsical, garden-inspired touch.Practicality meets style with the elasticated waist on the sharara for comfort and a concealed side zipper on the kurti for a seamless fit. Perfect for festive gatherings, parties and celebrations, this set combines intricate craftsmanship with modern wearability, making it a standout addition to your wardrobe.",                                 sizes:["XS","S","M","L","XL"], colors:["#8b6f47","#c8395d","#1a1a2e"], img:"/photos/Gul Bahar Sharara Set.avif" ,images:["/photos/cart13.avif","/photos/cart13.1.avif"]},
+  {id:36,name:"Chandrakala Drape Saree",  price:24500, cat:"women",      tag:"",       desc:"Chandrakala Drape Saree is inspired by moonlit nights and blooming florals, reflecting a sense of celestial elegance. Crafted in luxurious silk organza and silk satin, the saree features intricate floral and lunar hand embroidery, meticulously detailed with silver and black bugle beads, crystals, Swarovskis, and fine sequins to create a subtle yet captivating shimmer.Designed with a padded structure and a concealed side zipper, it offers a sculpted, comfortable fit while maintaining effortless fluidity. The drape moves gracefully with the body, balancing structure and softness. Chandrakala embodies quiet power, refined femininity, and timeless evening allure—created for the woman who commands presence with understated grace.",                 sizes:["Free Size"],            colors:["#c4a46b","#1a1a2e","#c8395d"], img:"/photos/Chandrakala Drave Saree.avif",images:["/photos/cart14.avif","/photos/cart14.1.avif"]},
+  {id:37,name:"Amber Bloom Skirt Set",    price:12500, cat:"women",      tag:"",           desc:"Inspired by the brilliance of the setting sun, Amber Bloom Skirt Set embodies golden elegance and fluid grace. This three-piece ensemble features a tailored blouse with structured padding and a concealed zipper, paired with a hand-embroidered ruffle shrug adorned with shimmering bugle beads, crystals, and sequins.The look is completed with a godet skirt that flows effortlessly with every movement, sculpted in rich georgette to enhance the body’s natural form. Together, the elements create a vision of power and poise — designed for the woman who commands the room with quiet radiance.",                                                                   sizes:["XS","S","M","L","XL"], colors:["#c4a46b","#c8395d","#f5ede8"], img:"/photos/Amber Bloom Skirt Set.avif",images:["/photos/cart15.avif","/photos/card15.2.avif","/photos/cart15.3.avif"]},
+  {id:38,name:"Midnight Sonata Jumpsuit", price:17499, cat:"women",      tag:"",        desc:"Sleek, structured, and spellbinding — the Midnight Sonata Jumpsuit redefines evening elegance with its modern allure. Crafted in fluid georgette, the tailored silhouette flatters with ease, while the detachable silk mesh shrug, delicately hand-embroidered with beads and crystals, adds an ethereal shimmer that catches every glimmer of light.This dual-layer design offers effortless versatility — wear it with the embellished shrug for a touch of celestial glamour, or without it for a minimalist, confident statement. A seamless blend of sophistication and fluidity, this piece evokes the quiet power of the midnight hour.",               sizes:["XS","S","M","L","XL"], colors:["#1a0a12","#c8395d","#2c2c54"], img:"/photos/Midnight Sonata Jumpsuit.avif",images:["/photos/cart16.avif","/photos/cart16.1.avif"]},
+  {id:39,name:"Rose Gold Pyjama Set",     price:16000, cat:"celeb",      tag:"",      desc:"Transform your nightwear into a luxurious experience with our stunning Rose Gold Pyjama Set. Handwoven by artisans using 100% pure silk satin (21 momme) and hand dyed, this exquisite set promises unparalleled comfort and elegance. At Sweet Juliette, we believe that your loungewear should be as unique and beautiful as you are. Elevate your style with this bespoke silk creation and indulge in the ultimate blend of sophistication and coziness.",       sizes:["XS","S","M","L","XL"], colors:["#c4a46b","#e8c4b8","#c8395d"], img:"/photos/Rose Gold Pyjama Set.avif"},
+  {id:40,name:"Azaleas Bow Blouse",       price:8500,  cat:"celeb",      tag:"",      desc:"Elevate your style with the Azaleas Bow Blouse, exclusively at Sweet Juliette. Handwoven and crafted by skilled artisans from 100% pure satin silk, this exquisite blouse epitomizes luxury and elegance. Each piece is hand dyed, ensuring a unique finish while maintaining our commitment to ethically made silk. Indulge in the bespoke allure of this timeless creation, designed to bring sophistication and grace to your wardrobe. Discover the art of fine craftsmanship with Sweet Juliette’s dedication to quality and style.",             sizes:["XS","S","M","L","XL"], colors:["#c8395d","#e8c4b8","#f5ede8"], img:"/photos/Azaleas Bow Blouse .avif",images:["/photos/cart17.1.avif","/photos/cart17.3.avif","/photos/cart17.4.avif","/photos/cart17.5.avif","/photos/cart17.6.avif"]},
+  {id:41,name:"Butter Yellow Bow Blouse", price:8500,  cat:"celeb",      tag:"",      desc:"Discover timeless elegance with our Butter Yellow Bow Blouse. Crafted with 100% pure silk satin (21 momme), this exquisite piece is both handwoven and artisan made, ensuring unparalleled quality. Its vibrant hue, achieved through natural hand dyeing, radiates a distinct charm and sophistication. Elevate your wardrobe with this unique blend of luxury and craftsmanship, embodying the essence of Sweet Juliette's bespoke silk creations. Embrace the art of fashion with a blouse that is as unique as you are. ",                                          sizes:["XS","S","M","L","XL"], colors:["#f5e06e","#f5ede8","#c8395d"], img:"/photos/Butter Yellow Bow Blouse .avif",images:["/photos/cart18.avif","/photos/cart18.2.avif","/photos/cart18.3.avif"]},
+  {id:42,name:"Wildcat Bow Blouse",       price:12000, cat:"celeb",      tag:"",      desc:"Discover the Wildcat Bow Blouse at Sweet Juliette, where luxury meets consciousness. This stunning blouse is handwoven by artisans, and made from sustainably and ethically sourced silk worms. Crafted from 100% pure silk satin (21 momme) and digitally printed, it offers an exquisite feel and unparalleled quality. For the women who make their own rules, embodying wild sophistication with power and poise. ",                   sizes:["XS","S","M","L","XL"], colors:["#1a1a1a","#c4a46b","#c8395d"], img:"/photos/Wildcat Bow Blouse.avif",images:["/photos/cart19.avif","/photos/cart19.2.avif"]},
+  {id:43,name:"Eiffel Dreams Pyjama Set", price:16000, cat:"women",      tag:"",  desc:"Transform your nights with the luxurious Eiffel Dreams Pyjama Set, crafted from pure silk satin (21 momme) for unparalleled comfort. Each piece is screen-printed with golden Eiffel Towers, adding Parisian elegance to your bedtime. At Sweet Juliette, we offer bespoke silk creations that elevate your style and bring sophistication to every moment. Experience dream-like indulgence and timeless design with our Eiffel Dreams Pyjama Set. Redefine your evenings with Sweet Juliette, where elegance meets comfort in every stitch. ",sizes:["XS","S","M","L","XL"], colors:["#1a0a12","#c4a46b","#f5ede8"], img:"/photos/Eiffel Dreams Pyjama Set.avif",images:["/photos/cart38.avif","/photos/cart38.1.avif","/photos/cart38.2.avif","/photos/cart38.3.avif"]},
+
+  {id:44,name:"Scarlet Red Gown", price:12000, cat:"women",      tag:"",  desc:"Commanding yet effortlessly feminine, the Scarlet Red Gown is a vision sculpted through the art of meticulous ruching to create a silhouette that flatters with quiet confidence. Hand-embroidered with glistening sequins, delicate bugle beads, and radiant crystals, each detail captures light like liquid fire.An embroidered belt cinches the waist with subtle definition, while the embellished shoulder straps — crafted for versatility — are fully detachable for a customizable look. The gown is thoughtfully padded for structure and comfort, finished with a concealed zipper for a seamless fit.A statement of timeless allure, this gown embodies sophistication and sensuality — made for moonlit galas, red-carpet soirées, and celebrations that call for drama with grace. ",sizes:["XS","S","M","L","XL"], colors:["#1a0a12","#c4a46b","#f5ede8"], img:"/photos/Scarlet Red Gown.avif",images:["/photos/cart21.avif","/photos/cart21.1.avif"]},
+  {id:45,name:"Lily Whisper Pre-Draped Saree", price:24999, cat:"women",      tag:"",  desc:"A whisper of romance woven in pastel dreams — the Lily Whisper Pre-Draped Saree  redefines modern elegance with its fluid silhouette and delicate artistry. Crafted from lightweight georgette, this blush-toned ensemble drapes like liquid light, merging the ease of contemporary dressing with timeless Indian craftsmanship.The sleeveless blouse features intricate hand embroidery with 3D florals and fine pearl embellishments that glisten softly with every movement. Thoughtfully padded and finished with a concealed zipper, it flatters the form while ensuring comfort. The pre-draped saree skirt mirrors the same finesse, complete with a hidden side fastening that maintains seamless sophistication.A piece that embodies poetic femininity — perfect for soirées, modern weddings, and twilight celebrations.",sizes:["XS","S","M","L","XL"], colors:["#1a0a12","#c4a46b","#f5ede8"], img:"/photos/Lily Whisper Pre-Draped Saree.avif",images:["/photos/cart22.avif","/photos/cart22.2.avif"]},
+  {id:46,name:"Eiffel Dreams Bow Blouse", price:12000, cat:"women",      tag:"",  desc:"The Eiffel Dreams Bow Blouse is crafted from pure silk satin (21 momme) that is handwoven by artisans, offering a luxurious feel and sophisticated drape. Each blouse features screen-printed golden Eiffel Towers and is ethically made, reflecting Parisian charm. At Sweet Juliette, we focus on bespoke silk creations that provide both timeless beauty and high quality. ",sizes:["XS","S","M","L","XL"], colors:["#1a0a12","#c4a46b","#f5ede8"], img:"/photos/Eiffel .avif",images:["/photos/cart20.avif","/photos/cart20.1.avif"]},
+  {id:47,name:"Humming Bloom Bow Blouse", price:12000, cat:"women",      tag:"",  desc:" Immerse yourself in the undeniable sophistication of the Humming Bloom Bow Blouse, meticulously handwoven and crafted by  artisans in 100% pure silk satin. Sweet Juliette's unwavering dedication to bespoke creations shines in this luxurious, high-quality piece, designed to make you feel confidently elegant. Each blouse exemplifies our devotion to artisanal craftsmanship, guaranteeing a distinctive addition to your wardrobe that embodies timeless style and exceptional comfort. Elevate your ensemble and experience the unmatched beauty of fine silk with this exclusive, expertly curated piece.",sizes:["XS","S","M","L","XL"], colors:["#1a0a12","#c4a46b","#f5ede8"], img:"/photos/Humming Bloom Bow Blouse.avif",images:["/photos/card23.avif","/photos/cart23.1.avif","/photos/card23.2.avif"]},
+  {id:48,name:"Pixie Dust Pyjama Set", price:16000, cat:"women",      tag:"",  desc:"Wrap yourself in luxury with the Pixie Dust Pyjama Set, exclusively from Sweet Juliette. Crafted from the finest silk satin (21 Momme), this bespoke creation promises unparalleled comfort and elegance, perfect for a restful night's sleep. Our focus on quality ensures each set is as durable as it is beautiful, aligning with our commitment to elevate your style. Ideal for the discerning customer who values both aesthetics and functionality, these pyjamas exemplify Sweet Juliette's dedication to delivering exceptional, bespoke silk creations at your fingertips.",sizes:["XS","S","M","L","XL"], colors:["#1a0a12","#c4a46b","#f5ede8"], img:"/photos/Pixie Dust Pyjama Set.avif",images:["/photos/cart24.avif","/photos/card24.1.avif"]},
+  {id:49,name:"Stripe Echo Bow Blouse", price:12000, cat:"women",      tag:"",  desc:"Indulge in luxury with the Stripe Echo Bow Blouse, made from 100% pure silk satin (21 momme). Every piece is artisanally made and handwoven, ensuring a touch of uniqueness in each blouse. Crafted ethically from silk worms, this blouse embodies the perfect blend of elegance and comfort. Experience the sophisticated allure of bespoke silk creations with Sweet Juliette.",sizes:["XS","S","M","L","XL"], colors:["#1a0a12","#c4a46b","#f5ede8"], img:"/photos/Stripe Echo Bow Blouse.avif",images:["/photos/card25.avif","/photos/card25.2.avif","/photos/card25.1.avif"]},
+  {id:50,name:"Rose Gold Tie Blouse", price:10500, cat:"women",      tag:"",  desc:"Command your style with our Rose Gold Tie Blouse, meticulously handwoven by artisans and made from 100% pure silk satin (21 momme). This luxurious piece is ethically made using cruelty-free techniques, embodying our values and your impeccable taste. The striking rose gold hue is carefully hand-dyed, making each blouse uniquely exceptional. Achieve unmatched luxury and craftsmanship exclusively at Sweet Juliette.",sizes:["XS","S","M","L","XL"], colors:["#1a0a12","#c4a46b","#f5ede8"], img:"/photos/Rose Gold Tie Blouse .avif",images:["/photos/card26.avif","/photos/card26.1.avif","/photos/card26.2.avif"]},
+
+  {id:51,name:"Blushwing Hair Clip Set",  price:900,  cat:"accessories",tag:"",           desc:"Delicately crafted in soft pink and fresh green, the Blushwing hair clips capture the playful elegance of bows and butterflies. Made from smooth, luxurious silk, they glide gently through hair while holding styles securely and crease-free. Lightweight and charming, Blushwing adds a whimsical, feminine touch to everyday looks or special occasions.",  sizes:["One Size"],             colors:["#c8395d","#c4a46b","#f5ede8","#1a1a2e","#8b6f47"], img:"/photos/accessoriesfirst.avif",images:["/photos/card27.avif"]},
+  {id:52,name:"Vesper Bloom — Pure Silk Hair Clip Set",            price:800,  cat:"accessories",tag:"", desc:"A harmonious blend of soft lilac and royal blue, these silk hair clips feature a single lustrous pearl at the center for a touch of refined sophistication. Smooth and gentle on hair, they hold styles securely without creasing, making them perfect for everyday wear or special occasions.",                           sizes:["One Size"],             colors:["#1a0a12","#c8395d","#f5ede8"], img:"/photos/accessoriessecond.avif",images:["/photos/card28.avif"]},
+  {id:53,name:"Lilac Blush Hair Clip Set",            price:1100,  cat:"accessories",tag:"", desc:"Indulge in understated luxury with our Lilac Blush hair clip set. Made from pure silk fabric, they glide effortlessly through hair, minimizing breakage and creases while keeping your hairstyle flawless. Each clip is adorned with hand-placed Swarovski crystals, catching the light with a subtle, sophisticated sparkle. Lightweight yet durable, these clips are perfect for elevating everyday looks or adding a delicate touch of glamour to special occasions. A chic, timeless accessory designed for both beauty and hair care.", img:"/photos/accessoriesthird.avif",images:["/photos/card29.avif"]},
+  {id:54,name:"Mulberry Haze Bag",            price:2400,  cat:"accessories",tag:"", desc:"Mulberry Haze — Pure Silk Bag Deep and understated, Mulberry Haze is crafted from rich maroon silk with a subtle sheen that shifts in the light. Its structured silhouette is softened by gentle gathering, while the flap folds cleanly over the front — a quiet detail that adds shape without excess.Grounded in color and balanced in design, this piece moves easily between day and night. Wear it when you want something simple but striking — refined, versatile, and easy to carry.", img:"/photos/accessoriesfourth.avif",images:["/photos/card30.avif"]},
+
+    {id:55,name:"Dawnlight Bag",     price:2800,cat:"accessories",tag:"", desc:" Dawnlight — Pure Silk Bag Soft as the first light of day, Dawnlight is crafted from blush pink silk and shaped into a gently gathered pouch. The fabric catches the light with a natural sheen, while a bold, sculptural clasp adds structure and contrast — like the sun rising above a quiet horizon.Designed to carry just enough, it balances softness with presence. A piece made for everyday beauty — subtle, considered, and easy to carry from morning into evening.", img:"/photos/accessoriesfifth.avif",images:["/photos/card31.avif"]},
+    {id:56,name:"Earthfall — Pure Silk Bag",     price:2200,  cat:"accessories",tag:"", desc:"Earthfall — Pure Silk Bag Falling into softness like autumn leaves to soil, Earthfall is grounded elegance in motion. Wrapped in deep brown silk with a gathered, pouch-like shape, it recalls the textures of forest trails and wind-worn bark. A discreet zipper closes the top, blending seamlessly into its natural depth — a subtle statement, both tactile and timeless. Made for hands that move slowly and carry stories.", img:"/photos/accessoriessixth.avif",images:["/photos/card32.avif"]},
+  {id:57,name:"Rosefire — Pure Silk Bag",     price:2400,  cat:"accessories",tag:"", desc:"Like a rose caught in a blaze of light, Rosefire carries the heat of untamed beauty. Cloaked in scarlet silk, its silhouette is sculpted yet soft, the gathered folds echoing petals mid-bloom. A curved flap closes gently with a gold clasp — a glint of warmth against the bold hue. Designed for golden-hour adventures and candlelit intrigue, it’s a flame that flickers with elegance, daring you to be unforgettable.", img:"/photos/accessoriesseventh.avif",images:["/photos/card33.avif"]},
+    {id:58,name:"Midnight Tide Bag",     price:2800,  cat:"accessories",tag:"", desc:"Midnight Tide — Pure Silk Bag Bathed in the hush of sea breeze and sunlight, the Midnight Tide handbag captures the quiet poetry of the coast. Crafted from lustrous pure silk in deep onyx, its gathered silhouette mirrors gentle ocean ripples, while the gold clasp gleams like a drop of sunset on water. Soft yet structured, elegant yet effortless — it’s a statement of serene luxury, meant to drift seamlessly from seaside strolls to candlelit evenings.", img:"/photos/accessorieseighth.avif",images:["/photos/card34.avif"]},
+  {id:59,name:"Twilight Bloom",     price:950,  cat:"accessories",tag:"", desc:"Twilight Bloom — Pure Silk Scrunchie Set As the light fades and the sky turns lilac, Twilight Bloom  captures the quiet magic of day's end. This trio of pure silk scrunchies in blush pink, soft white, and deep black reflects the calm, shifting tones of twilight.", img:"/photos/accessorienineth.avif",images:["/photos/card35.avif","/photos/d1 copy flower.avif"]},
+  {id:60,name:"Blush Dune",     price:1200,  cat:"accessories",tag:"", desc:"Blush Dune — Pure Silk Scrunchie Set Four shades. One calm rhythm.Blush Dune is a thoughtfully crafted scrunchie set inspired by coastal tones and slow mornings. It features blush pink, chocolate brown, black, and ivory — versatile, grounding shades made from 100% pure 21-momme silk satin.Each scrunchie is handmade to protect your hair from damage while offering a secure, comfortable hold. Wear them with intention — in your hair, around your wrist, or tucked into your day bag. Because everyday luxury should feel as natural as the tide.", img:"/photos/accessoritenth.avif",images:["/photos/card36.avif"]},
+   {id:61,name:"Winter Bloom",     price:800,  cat:"accessories",tag:"", desc:"Winter Bloom — Pure Silk Scrunchie Set Inspired by the quiet elegance of a winter morning, Winter Bloom is a handcrafted scrunchie set made from 100% pure 21-momme silk satin. Featuring a soft sky blue and a delicate ivory white, this duo captures the beauty of snow-kissed petals and serene skies.Inspired by the quiet elegance of a winter morning, Winter Bloom is a handcrafted scrunchie set made from 100% pure 21-momme silk satin. Featuring a soft sky blue and a delicate ivory white, this duo captures the beauty of snow-kissed petals and serene skies.", img:"/photos/accessorieseleventh.avif",images:["/photos/card37.avif"]},
+
+
+];
+
+// ── COUPONS ───────────────────────────────────────────────────────
+const COUPONS = {
+  JULIETTE10:{type:'pct',v:10,lbl:'10% off'},
+  WELCOME15: {type:'pct',v:15,lbl:'15% off'},
+  SILK20:    {type:'pct',v:20,lbl:'20% off'},
+  FREESHIP:  {type:'ship',v:0,lbl:'Free shipping'},
+};
+
+// ── STATE ─────────────────────────────────────────────────────────
+let S = {
+  cart:    JSON.parse(localStorage.getItem('sj_cart')    ||'[]'),
+  wl:      JSON.parse(localStorage.getItem('sj_wl')      ||'[]'),
+  user:    JSON.parse(localStorage.getItem('sj_user')    ||'null'),
+  orders:  JSON.parse(localStorage.getItem('sj_orders')  ||'[]'),
+  reviews: JSON.parse(localStorage.getItem('sj_reviews') ||'{}'),
+  page:'home', pid:null, filter:'all', sort:'', coupon:null, step:1, coData:{},
+};
+
+// ── UTILS ─────────────────────────────────────────────────────────
+const fp = n => '₹' + n.toLocaleString('en-IN');
+const blankImg = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==';
+const sameId = (a,b) => String(a)===String(b);
+const gp = id => P.find(p=>sameId(p.id,id));
+const save = () => {
+  localStorage.setItem('sj_cart',   JSON.stringify(S.cart));
+  localStorage.setItem('sj_wl',     JSON.stringify(S.wl));
+  localStorage.setItem('sj_user',   JSON.stringify(S.user));
+  localStorage.setItem('sj_orders', JSON.stringify(S.orders));
+  localStorage.setItem('sj_reviews',JSON.stringify(S.reviews));
+};
+
+// ── TOAST ─────────────────────────────────────────────────────────
+function toast(msg, type='info'){
+  const c = document.getElementById('tcon');
+  const d = document.createElement('div');
+  d.className = `toast ${type}`;
+  d.innerHTML = `<span class="ticon">${type==='success'?'✓':type==='error'?'✕':'✦'}</span><span>${msg}</span>`;
+  c.appendChild(d);
+  setTimeout(()=>{d.style.animation='none';d.style.opacity='0';d.style.transition='opacity .3s';setTimeout(()=>d.remove(),300);},3200);
+}
+
+// ── NAVIGATION ────────────────────────────────────────────────────
+function go(page, filter){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  S.page = page;
+  window.scrollTo({top:0,behavior:'instant'});
+  const el = document.getElementById(`page-${page}`);
+  if(el) el.classList.add('active');
+  switch(page){
+    case 'home':     renderHome();          break;
+    case 'shop':     renderShop(filter||S.filter); break;
+    case 'product':  renderPD(S.pid);       break;
+    case 'checkout': renderCO();            break;
+    case 'account':  renderACC();           break;
+    case 'wishlist': renderWL();            break;
+    case 'track':    document.getElementById('trkres').style.display='none'; break;
+  }
+  // Footer visibility
+  document.getElementById('ftr').style.display = page==='checkout' ? 'none' : '';
+  // Mobile nav highlight
+  ['home','shop','search','wishlist','account'].forEach(n=>{
+    const b = document.getElementById(`mbn-${n}`);
+    if(b) b.classList.toggle('on', page===n||(n==='shop'&&page==='product'));
+  });
+  setupReveal();
+}
+
+function goProduct(id){ S.pid=id; go('product'); }
+
+// ── CART ──────────────────────────────────────────────────────────
+function openCart(){ document.getElementById('cdraw').classList.add('open'); renderCart(); }
+function closeCart(){ document.getElementById('cdraw').classList.remove('open'); }
+
+function renderCart(){
+  const body = document.getElementById('cbody');
+  const foot = document.getElementById('cfoot');
+  const tot  = document.getElementById('ctotal');
+  const fallbackImg = blankImg;
+  const validCart = S.cart.filter(ci=>gp(ci.id));
+  if(validCart.length!==S.cart.length){
+    S.cart=validCart;
+    save();
+    updBadge();
+  }
+  if(!S.cart.length){
+    body.innerHTML=`<div class="cempty"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg><p>Your cart is empty.<br>Discover something beautiful.</p><button class="btn btn-p" onclick="go('shop','all');closeCart()">Shop Now</button></div>`;
+    foot.style.display='none'; return;
+  }
+  let sub=0, html='';
+  S.cart.forEach(ci=>{
+    const p=gp(ci.id); if(!p) return;
+    const img = ci.img || p.img || fallbackImg;
+    sub+=p.price*ci.qty;
+    html+=`<div class="citem"><div class="cimg"><img src="${img}" alt="${p.name}" loading="lazy" onerror="this.src='${fallbackImg}'" /></div><div class="cinfo"><div class="cname">${p.name}</div><div class="cmeta">Size: ${ci.size}</div><div class="cctrl"><div class="qctl"><button class="qbtn" onclick="updQ(${ci.id},'${ci.size}',-1)">−</button><span class="qval">${ci.qty}</span><button class="qbtn" onclick="updQ(${ci.id},'${ci.size}',1)">+</button></div><button class="rmbtn" onclick="rmCart(${ci.id},'${ci.size}')">Remove</button></div></div><div class="cprice">${fp(p.price*ci.qty)}</div></div>`;
+  });
+  let disc=0, cpHtml='';
+  if(S.coupon && COUPONS[S.coupon]){
+    const c=COUPONS[S.coupon];
+    if(c.type==='pct') disc=Math.round(sub*c.v/100);
+    cpHtml=`<div class="csuccess">✓ "${S.coupon}" — ${c.lbl}</div>`;
+  }
+  const ship = sub>=5000?0:350;
+  const total = sub-disc+ship;
+  body.innerHTML=`${html}<div class="ccoupon"><div style="font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--tx3);margin-bottom:8px">Promo Code</div><div class="cirow"><input class="ifield" id="cpinp" placeholder="Enter code…" value="${S.coupon||''}" /><button class="btn btn-o btn-sm" onclick="applyCp()">Apply</button></div>${cpHtml}<div id="cperr"></div></div><div class="ctotals"><div class="trow"><span>Subtotal</span><span>${fp(sub)}</span></div>${disc?`<div class="trow disc"><span>Discount (${S.coupon})</span><span>−${fp(disc)}</span></div>`:''}<div class="trow"><span>Shipping</span><span>${ship?fp(ship):'<span style="color:#4caf7d">Free</span>'}</span></div>${sub&&sub<5000?`<div style="font-size:11px;color:var(--tx3);margin-top:4px">Add ${fp(5000-sub)} more for free shipping</div>`:''}<div class="trow final"><span>Total</span><span>${fp(total)}</span></div></div>`;
+  tot.textContent=fp(total);
+  foot.style.display='flex';
+  updBadge();
+}
+
+function addCart(id, size='M', qty=1){
+  const p=gp(id);
+  if(!p){ toast('Product not found','error'); return; }
+  const ex=S.cart.find(i=>sameId(i.id,id)&&i.size===size);
+  if(ex){
+    ex.qty+=qty;
+    if(p && !ex.img) ex.img=p.img;
+  } else {
+    S.cart.push({id:p.id,size,qty,img:p.img||''});
+  }
+  save(); updBadge(); toast('Added to cart','success');
+}
+
+function rmCart(id,size){ S.cart=S.cart.filter(i=>!(sameId(i.id,id)&&i.size===size)); save(); updBadge(); renderCart(); }
+
+function updQ(id,size,d){
+  const i=S.cart.find(c=>sameId(c.id,id)&&c.size===size);
+  if(!i) return;
+  i.qty=Math.max(1,i.qty+d);
+  if(d<0&&i.qty===0){rmCart(id,size);return;}
+  save(); renderCart();
+}
+
+function updBadge(){
+  const n=S.cart.reduce((s,i)=>s+i.qty,0);
+  const b=document.getElementById('cbadge'), mb=document.getElementById('mcbdg');
+  if(b){b.textContent=n;b.style.display=n?'flex':'none';}
+  if(mb){mb.textContent=n;mb.style.display=n?'flex':'none';}
+}
+
+function applyCp(){
+  const code=(document.getElementById('cpinp').value||'').trim().toUpperCase();
+  if(COUPONS[code]){S.coupon=code;save();renderCart();toast(`Coupon applied!`,'success');}
+  else{const e=document.getElementById('cperr');if(e)e.innerHTML='<div class="cerror">Invalid code. Try WELCOME15, JULIETTE10, or SILK20</div>';}
+}
+
+// ── WISHLIST ──────────────────────────────────────────────────────
+function toggleWL(id){
+  const i=S.wl.indexOf(id);
+  if(i===-1){S.wl.push(id);toast('Added to wishlist','success');}else{S.wl.splice(i,1);toast('Removed from wishlist','info');}
+  save();
+  document.querySelectorAll(`.wbtn[data-pid="${id}"]`).forEach(b=>b.classList.toggle('on',S.wl.includes(id)));
+}
+const inWL = id => S.wl.includes(id);
+
+// ── PRODUCT CARD ──────────────────────────────────────────────────
+const TAGCLS = {new:'tnew',bestseller:'tbest',luxe:'tluxe',celeb:'tceleb'};
+
+function pCard(p, qa=true){
+  const tags=(p.tag||'').split(' ').filter(Boolean).map(t=>`<span class="ptag ${TAGCLS[t]||''}">${t.charAt(0).toUpperCase()+t.slice(1)}</span>`).join('');
+  const img=p.img||blankImg;
+  return `<div class="pcard" onclick="goProduct(${p.id})">
+    <div class="pmedia">
+      ${tags}
+      <button class="wbtn ${inWL(p.id)?'on':''}" data-pid="${p.id}" onclick="event.stopPropagation();toggleWL(${p.id})" aria-label="Wishlist">
+        <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+      </button>
+       <img class="pimg" src="${img}" alt="${p.name}" loading="lazy" onerror="this.src='${blankImg}'" />
+      <div class="povl"></div>
+      ${qa?`<div class="pacts">
+        <button class="btn btn-p" style="flex:1;padding:10px 12px;font-size:11px" onclick="event.stopPropagation();addCart(${p.id})">Add to Cart</button>
+        <button class="btn btn-o" style="padding:10px 12px;font-size:11px" onclick="event.stopPropagation();openQV(${p.id})">Quick View</button>
+      </div>`:''}
+    </div>
+    <div class="pname">${p.name}</div>
+    <div class="pprice">${fp(p.price)}</div>
+  </div>`;
+}
+
+// ── HOME ──────────────────────────────────────────────────────────
+function renderHome(){
+  const feat=P.filter(p=>p.cat!=='celeb').slice(0,8);
+  document.getElementById('homePG').innerHTML=feat.map(p=>pCard(p)).join('');
+  document.getElementById('celebPG').innerHTML=P.filter(p=>p.cat==='celeb').map(p=>pCard(p)).join('');
+}
+
+// ── SHOP ──────────────────────────────────────────────────────────
+function renderShop(f='all'){
+  S.filter=f;
+  document.querySelectorAll('.fchip').forEach(c=>c.classList.toggle('act',c.dataset.f===f));
+  const MAP={'all':null,'women':'women','men':'men','kids':'kids','accessories':'accessories','home-decor':'home-decor','pets':'pets','celeb':'celeb','acc-women':'accessories','acc-men':'accessories','acc-kids':'accessories'};
+  let prods=[...P].filter(p=>!MAP[f]||p.cat===MAP[f]);
+  if(S.sort==='price-asc') prods.sort((a,b)=>a.price-b.price);
+  else if(S.sort==='price-desc') prods.sort((a,b)=>b.price-a.price);
+  else if(S.sort==='az') prods.sort((a,b)=>a.name.localeCompare(b.name));
+  const TITLES={'all':'All Collections','women':"Women's Apparel",'men':"Men's Apparel",'kids':"Kids' Collection",'accessories':'Accessories','home-decor':'Home Décor','pets':'Pets','celeb':'Celeb Style','acc-women':'Women\'s Accessories','acc-men':'Men\'s Accessories','acc-kids':'Kids\' Accessories'};
+  document.getElementById('shopti').textContent=TITLES[f]||'Collections';
+  document.getElementById('shopcnt').textContent=`${prods.length} ${prods.length===1?'piece':'pieces'}`;
+  document.getElementById('shopPG').innerHTML=prods.length?prods.map(p=>pCard(p)).join(''):`<p style="color:var(--tx3);grid-column:1/-1;text-align:center;padding:60px 0;font-size:14px">No pieces in this category yet — check back soon!</p>`;
+}
+
+function setF(f,el){ renderShop(f); }
+function setSrt(v){ S.sort=v; renderShop(S.filter); }
+
+// ── PRODUCT DETAIL ────────────────────────────────────────────────
+function renderPD(id){
+  const p=gp(id); if(!p){go('shop');return;}
+  const szHtml=p.sizes.map((s,i)=>`<div class="sopt ${i===1||i===0?'on':''}" onclick="selSz('${s}',this)">${s}</div>`).join('');
+ const imgs=[...new Set([p.img,...(p.images||[])].filter(Boolean))];
+ if(!imgs.length) imgs.push(blankImg);
+
+
+  const thumbs=imgs.map((im,i)=>`<div class="pthumb ${i===0?'on':''}" onclick="swThumb(this,'${im}')"><img src="${im}" alt="View ${i+1}" style="filter:${i===1?'brightness(.8) hue-rotate(20deg)':i===2?'sepia(.4)':''}" loading="lazy" /></div>`).join('');
+  const accs=[
+    // ['Material & Care','Crafted from 100% handwoven cruelty-free mulberry silk. Dry clean only or gentle hand wash cold. Store in provided silk pouch. Avoid direct sunlight.'],
+    ['Material & Care',p.material || 'Crafted from 100% handwoven cruelty-free mulberry silk. Dry clean only or gentle hand wash cold. Store in provided silk pouch. Avoid direct sunlight.'],
+
+    ['Shipping & Delivery','3–5 business days across India. Express 1–2 days available at checkout. Free shipping on orders above ₹5,000. International shipping available.'],
+    ['Returns & Exchanges','Returns accepted within 7 days of delivery for unworn, unwashed items in original packaging. Custom / bespoke orders are non-returnable.'],
+    ['Bespoke Orders','All pieces can be made to measure. Contact us with your measurements for a custom fit at no additional charge on most items.'],
+  ].map(([t,c])=>`<div class="acc-item"><button class="acc-trg" onclick="togAcc(this)">${t} <span class="acc-arrow">+</span></button><div class="acc-cnt"><div class="acc-body">${c}</div></div></div>`).join('');
+  const rel=P.filter(rp=>rp.id!==p.id&&rp.cat===p.cat).slice(0,4);
+  const rv=S.reviews[p.id]||0;
+  const rvHtml=[1,2,3,4,5].map(n=>`<span class="rstar ${n<=rv?'on':''}" onclick="setReview(${p.id},${n})">★</span>`).join('');
+  document.getElementById('pdcnt').innerHTML=`<div class="pdinner">
+    <div>
+      <div class="pmainimg"><img id="mainImg" src="${imgs[0]}" alt="${p.name}" loading="eager" onerror="this.src=''" /></div>
+      <div class="pthumbs">${thumbs}</div>
+        <p class="pdesc">${p.desc}</p>
+    </div>
+    <div>
+      <div class="pbread"><a onclick="go('home')">Home</a>/<a onclick="go('shop',gp(${id}).cat||'all')">Collections</a>/<span style="color:var(--tx2)">${p.name}</span></div>
+      ${p.tag?`<span class="ptag ${TAGCLS[p.tag.split(' ')[0]]||''}" style="display:inline-block;margin-bottom:12px">${p.tag.charAt(0).toUpperCase()+p.tag.slice(1)}</span>`:''}
+      <h1 class="pdname">${p.name}</h1>
+      <div class="pdprice">${fp(p.price)}</div>
+      <div class="prat"><span class="rstars" id="rvStars">${rvHtml}</span><span class="ratcnt" id="rvText">${rv?`Your review: ${rv}/5`:'Add your review'}</span></div>
+      <div class="divider"></div>
+      <div class="olbl">Size <button class="sglink" onclick="openModal('sgovl')">Size Guide</button></div>
+      <div class="sopts" id="szOpts">${szHtml}</div>
+      <div class="qtybox">
+        <div class="qtylbl">Quantity</div>
+        <div class="qtyctrl"><button onclick="chgQty(-1)">−</button><span id="pdQty">1</span><button onclick="chgQty(1)">+</button></div>
+      </div>
+      <div class="pcta">
+        <button class="btn btn-p btn-lg" style="flex:1" onclick="addCart(${p.id},document.querySelector('.sopt.on')?.textContent||'M',parseInt(document.getElementById('pdQty')?.textContent)||1)">Add to Cart — ${fp(p.price)}</button>
+        <button class="wfbtn ${inWL(p.id)?'on':''}" onclick="toggleWL(${p.id});this.classList.toggle('on',inWL(${p.id}))" aria-label="Wishlist">
+          <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+        </button>
+      </div>
+      <button class="btn btn-gold btn-fw" style="margin-bottom:18px" onclick="addCart(${p.id},document.querySelector('.sopt.on')?.textContent||'M',parseInt(document.getElementById('pdQty')?.textContent)||1);go('checkout')">Buy Now</button>
+      <div class="pbadges">
+        <div class="pbdg"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>Free Shipping ₹5,000+</div>
+        <div class="pbdg"><svg viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 102.13-4.36L1 14"/></svg>Easy Returns</div>
+        <div class="pbdg"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>3–5 Day Delivery</div>
+        <div class="pbdg"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>100% Cruelty-Free</div>
+      </div>
+      <div class="accordion">${accs}</div>
+    </div>
+  </div>
+  ${rel.length?`<div style="padding:0 0 72px"><div class="sh"><div><div class="sey">You May Also Love</div><h2 class="st" style="font-size:clamp(22px,3vw,34px)">Related <em>Pieces</em></h2></div></div><div class="pg">${rel.map(rp=>pCard(rp)).join('')}</div></div>`:''}`;
+}
+
+function selSz(s,el){ document.querySelectorAll('.sopt').forEach(o=>o.classList.remove('on')); el.classList.add('on'); }
+function setReview(id,rating){
+  S.reviews[id]=rating;
+  save();
+  document.querySelectorAll('#rvStars .rstar').forEach((s,i)=>s.classList.toggle('on',i<rating));
+  const txt=document.getElementById('rvText');
+  if(txt) txt.textContent=`Your review: ${rating}/5`;
+  toast('Review saved','success');
+}
+function swThumb(el,src){ document.querySelectorAll('.pthumb').forEach(t=>t.classList.remove('on')); el.classList.add('on'); document.getElementById('mainImg').src=src; }
+function chgQty(d){
+  const el=document.getElementById('pdQty');
+  if(!el) return;
+  el.textContent=Math.max(1,(parseInt(el.textContent)||1)+d);
+}
+function togAcc(trg){
+  const cnt=trg.nextElementSibling, arr=trg.querySelector('.acc-arrow'), open=cnt.classList.contains('open');
+  document.querySelectorAll('.acc-cnt').forEach(c=>c.classList.remove('open'));
+  document.querySelectorAll('.acc-arrow').forEach(a=>a.textContent='+');
+  if(!open){ cnt.classList.add('open'); arr.textContent='−'; }
+}
+
+// ── QUICK VIEW ────────────────────────────────────────────────────
+function openQV(id){
+  const p=gp(id); if(!p) return;
+  document.getElementById('qvmod').innerHTML=`<div class="qvimg"><img src="${p.img||blankImg}" alt="${p.name}" loading="lazy" /></div><div class="qvcnt"><div style="position:relative"><button class="ibtn" style="position:absolute;top:0;right:0" onclick="closeModal('qvovl')"><svg viewBox="0 0 24 24" style="width:18px;height:18px;stroke-width:2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>${p.tag?`<span class="ptag ${TAGCLS[p.tag.split(' ')[0]]||''}" style="display:inline-block;margin-bottom:10px">${p.tag}</span>`:''}</div><h2 style="font-family:var(--ff);font-size:26px;font-weight:400;margin-bottom:8px">${p.name}</h2><div style="font-family:var(--fb);font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;margin-bottom:14px">${fp(p.price)}</div><p style="font-size:13px;color:var(--tx2);line-height:1.7;margin-bottom:18px">${p.desc}</p><div style="font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--tx2);margin-bottom:10px">Size</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px">${p.sizes.map((s,i)=>`<div class="sopt ${i===0?'on':''}" onclick="selSz('${s}',this)">${s}</div>`).join('')}</div><div style="display:flex;flex-direction:column;gap:10px"><button class="btn btn-p btn-fw" onclick="addCart(${p.id});closeModal('qvovl')">Add to Cart</button><button class="btn btn-o btn-fw" onclick="goProduct(${p.id});closeModal('qvovl')">View Full Details</button></div></div>`;
+  openModal('qvovl');
+}
+
+// ── CHECKOUT ──────────────────────────────────────────────────────
+function renderCO(){
+  if(!S.cart.length){
+    document.getElementById('cocnt').innerHTML=`<div style="text-align:center;padding:80px 20px"><div style="font-family:var(--ff);font-size:34px;margin-bottom:16px">Your cart is empty</div><p style="color:var(--tx2);margin-bottom:28px">Add something beautiful before checking out.</p><button class="btn btn-p btn-lg" onclick="go('shop','all')">Explore Collections</button></div>`;
+    return;
+  }
+  if(S.step===3){renderConfirm();return;}
+  let sub=0;
+  S.cart.forEach(ci=>{const p=gp(ci.id);if(p)sub+=p.price*ci.qty;});
+  let disc=0;
+  if(S.coupon&&COUPONS[S.coupon]){const c=COUPONS[S.coupon];if(c.type==='pct')disc=Math.round(sub*c.v/100);}
+  const ship=sub>=5000?0:350, total=sub-disc+ship;
+  const stHtml=['Shipping','Payment','Confirmation'].map((l,i)=>`<div class="costep ${i+1===S.step?'act':i+1<S.step?'done':''}"><span class="snum">${i+1<S.step?'✓':i+1}</span>${l}</div>`).join('');
+  const oItems=S.cart.map(ci=>{const p=gp(ci.id);if(!p)return'';return`<div class="oitem"><div class="oiimg"><img src="${p.img}" alt="${p.name}" loading="lazy" /><span class="oibadge">${ci.qty}</span></div><div class="oinfo"><div class="oiname">${p.name}</div><div class="oimeta">Size: ${ci.size}</div></div><div class="oiprice">${fp(p.price*ci.qty)}</div></div>`;}).join('');
+  const form=S.step===1?`
+    <h2 style="font-family:var(--ff);font-size:28px;font-weight:400;margin-bottom:26px">Shipping Details</h2>
+    <div class="frow two"><div class="fg2"><label class="flbl">First Name</label><input id="fn" class="finp" placeholder="First" value="${S.coData.fn||''}" /></div><div class="fg2"><label class="flbl">Last Name</label><input id="ln" class="finp" placeholder="Last" value="${S.coData.ln||''}" /></div></div>
+    <div class="frow"><div class="fg2"><label class="flbl">Email</label><input id="em" type="email" class="finp" placeholder="your@email.com" value="${S.coData.em||S.user?.email||''}" /></div></div>
+    <div class="frow"><div class="fg2"><label class="flbl">Phone</label><input id="ph" type="tel" class="finp" placeholder="+91" value="${S.coData.ph||''}" /></div></div>
+    <div class="frow"><div class="fg2"><label class="flbl">Address</label><input id="ad1" class="finp" placeholder="Street address, building" value="${S.coData.ad1||''}" /></div></div>
+    <div class="frow"><div class="fg2"><label class="flbl">Landmark / Area (optional)</label><input id="ad2" class="finp" placeholder="Landmark, locality" value="${S.coData.ad2||''}" /></div></div>
+    <div class="frow two"><div class="fg2"><label class="flbl">City</label><input id="ct" class="finp" placeholder="City" value="${S.coData.ct||''}" /></div><div class="fg2"><label class="flbl">PIN Code</label><input id="pin" class="finp" placeholder="110001" maxlength="6" value="${S.coData.pin||''}" /></div></div>
+    <div class="frow"><div class="fg2"><label class="flbl">State</label><select id="st" class="fsel">${['Delhi','Maharashtra','Karnataka','Uttar Pradesh','Rajasthan','West Bengal','Tamil Nadu','Gujarat','Haryana','Telangana','Punjab','Bihar'].map(s=>`<option ${s===S.coData.st?'selected':''}>${s}</option>`).join('')}</select></div></div>
+    <div style="display:flex;gap:12px;margin-top:16px"><button class="btn btn-o" onclick="go('shop','all')">← Back</button><button class="btn btn-p btn-lg" style="flex:1" onclick="doShip()">Continue to Payment</button></div>
+  `:`
+    <h2 style="font-family:var(--ff);font-size:28px;font-weight:400;margin-bottom:22px">Payment</h2>
+    <div style="background:var(--s2);border:1px solid var(--bdm);border-radius:var(--rm);padding:18px;margin-bottom:22px">
+      <div style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--tx2);margin-bottom:10px">Delivering to</div>
+      <div style="font-size:13px;color:var(--tx2);line-height:1.65">${S.coData.fn} ${S.coData.ln}<br>${S.coData.ad1}, ${S.coData.ct} — ${S.coData.pin}</div>
+      <button class="btn btn-gh btn-sm" style="color:var(--ac);margin-top:8px" onclick="S.step=1;renderCO()">Edit</button>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:22px">
+      ${[['card','💳 Credit / Debit Card'],['upi','📱 UPI'],['nb','🏦 Net Banking'],['cod','💵 Cash on Delivery']].map(([v,l],i)=>`<label style="display:flex;align-items:center;gap:12px;padding:15px;border:1px solid ${i===0?'var(--ac)':'var(--bdm)'};border-radius:var(--rm);cursor:pointer;transition:border-color var(--tf)" onclick="document.querySelectorAll('.popt').forEach(o=>o.parentElement.style.borderColor='var(--bdm)');this.style.borderColor='var(--ac)'"><input type="radio" name="pay" value="${v}" class="popt" ${i===0?'checked':''} style="accent-color:var(--ac)" /><span style="font-size:14px">${l}</span></label>`).join('')}
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px;margin-bottom:22px">
+      <div class="fg2"><label class="flbl">Card Number</label><input type="text" class="finp" placeholder="1234 5678 9012 3456" maxlength="19" /></div>
+      <div class="frow two"><div class="fg2"><label class="flbl">Expiry</label><input type="text" class="finp" placeholder="MM / YY" maxlength="5" /></div><div class="fg2"><label class="flbl">CVV</label><input type="text" class="finp" placeholder="•••" maxlength="3" /></div></div>
+      <div class="fg2"><label class="flbl">Name on Card</label><input type="text" class="finp" placeholder="As printed on card" /></div>
+    </div>
+    <div style="background:rgba(76,175,125,.06);border:1px solid rgba(76,175,125,.18);border-radius:var(--rm);padding:13px 16px;margin-bottom:22px;font-size:12px;color:var(--tx2);display:flex;gap:10px;align-items:center"><span style="color:#4caf7d;font-size:16px">🔒</span>Your payment info is secure and encrypted. We never store card details.</div>
+    <div style="display:flex;gap:12px"><button class="btn btn-o" onclick="S.step=1;renderCO()">← Back</button><button class="btn btn-gold btn-lg" style="flex:1" onclick="placeOrder()">Place Order — ${fp(total)}</button></div>
+  `;
+  document.getElementById('cocnt').innerHTML=`<div class="cogi"><div><div class="costeps">${stHtml}</div>${form}</div><div><div class="osum"><div class="osumti">Order Summary (${S.cart.reduce((s,i)=>s+i.qty,0)} items)</div><div>${oItems}</div><div class="ctotals"><div class="trow"><span>Subtotal</span><span>${fp(sub)}</span></div>${disc?`<div class="trow disc"><span>Discount</span><span>−${fp(disc)}</span></div>`:''}<div class="trow"><span>Shipping</span><span>${ship?fp(ship):'<span style="color:#4caf7d">Free</span>'}</span></div><div class="trow final"><span>Total</span><span>${fp(total)}</span></div></div></div></div></div>`;
+}
+
+function doShip(){
+  const fields=[['fn','First name'],['ln','Last name'],['em','Email'],['ph','Phone'],['ad1','Address'],['ct','City'],['pin','PIN code']];
+  const d={};let ok=true;
+  fields.forEach(([id,lbl])=>{const el=document.getElementById(id);if(el){d[id]=el.value.trim();if(!el.value.trim()){toast(`${lbl} is required`,'error');ok=false;}}});
+  d.ad2=document.getElementById('ad2')?.value||'';
+  d.st=document.getElementById('st')?.value||'Delhi';
+  if(!ok)return;
+  S.coData={...S.coData,...d};
+  S.step=2; renderCO();
+}
+
+function placeOrder(){
+  const oid='SJ-2025-'+String(Math.floor(Math.random()*9000)+1000);
+  const ddate=new Date(Date.now()+4*24*60*60*1000);
+  const ord={id:oid,items:[...S.cart],total:S.cart.reduce((s,ci)=>{const p=gp(ci.id);return s+(p?p.price*ci.qty:0);},0),date:new Date().toISOString(),status:'confirmed',ddate:ddate.toLocaleDateString('en-IN',{weekday:'long',month:'long',day:'numeric'}),addr:{...S.coData}};
+  S.orders.push(ord);
+  S.coData._last=ord;
+  S.cart=[]; S.coupon=null;
+  S.step=3; save(); updBadge(); renderConfirm(ord);
+}
+
+function renderConfirm(ord){
+  if(!ord) ord=S.coData._last;
+  if(!ord){go('home');return;}
+  document.getElementById('cocnt').innerHTML=`<div class="oconf">
+    <div class="cficon">✓</div>
+    <h2 class="cfti">Order <em>Placed!</em></h2>
+    <div class="cfoid">Order ${ord.id}</div>
+    <p class="cfdesc">Thank you! Your pieces are being prepared with love. You'll receive a confirmation at ${S.coData.em||'your email'}.</p>
+    <div class="cdlv"><div class="cdlvlbl">Estimated Delivery</div><div class="cdlvdate">${ord.ddate}</div></div>
+    <div class="tsteps">${[['✓','Placed'],['⟳','Processing'],['✈','Shipped'],['📦','Delivered']].map(([ic,lbl],i)=>`<div class="tstep ${i===0?'done':i===1?'act':''}"><div class="tdot2">${i===0?'✓':i+1}</div><div class="tlbl2">${lbl}</div></div>`).join('')}</div>
+    <div style="display:flex;flex-direction:column;gap:12px;margin-top:8px">
+      <button class="btn btn-p btn-lg" onclick="go('account')">View My Orders</button>
+      <button class="btn btn-o" onclick="S.step=1;go('home')">Continue Shopping</button>
+      <button class="btn btn-gh btn-sm" onclick="go('track')">Track this Order</button>
+    </div>
+  </div>`;
+}
+
+// ── ACCOUNT ───────────────────────────────────────────────────────
+function renderACC(){
+  if(!S.user){
+    document.getElementById('accnt').innerHTML=`<div style="text-align:center;padding:80px 20px;max-width:400px;margin:0 auto">
+      <div style="font-family:var(--ff);font-size:34px;margin-bottom:12px">Sign In</div>
+      <p style="color:var(--tx2);margin-bottom:28px;font-size:14px">Access your orders, wishlist, and exclusive member benefits.</p>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <button class="btn btn-p btn-lg btn-fw" onclick="openModal('authovl')">Sign In</button>
+        <button class="btn btn-o btn-fw" onclick="switchTab('register');openModal('authovl')">Create Account</button>
+      </div>
+      <p style="font-size:12px;color:var(--tx3);margin-top:22px">Members get early access and exclusive discounts.</p>
+    </div>`;
+    return;
+  }
+  const init=(S.user.name||S.user.email||'J').charAt(0).toUpperCase();
+  const ordHtml=S.orders.length===0?`<p style="color:var(--tx3);font-size:14px;text-align:center;padding:28px 0">No orders yet. <button class="btn btn-gh btn-sm" style="color:var(--ac)" onclick="go('shop','all')">Start shopping</button></p>`
+    :S.orders.slice().reverse().map(o=>`<div class="ocard"><div class="ochead"><div><div class="ocid">${o.id}</div><div class="ocdate">${new Date(o.date).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}</div></div><span class="ocstbdg st-conf">Confirmed</span></div><div class="ocbody"><div style="font-size:13px;color:var(--tx2);margin-bottom:10px">${o.items.length} item${o.items.length>1?'s':''} · ${fp(o.total)}</div><div style="display:flex;gap:8px;overflow-x:auto;padding-bottom:4px">${o.items.slice(0,4).map(ci=>{const p=gp(ci.id);return p?`<img src="${p.img}" style="width:48px;height:60px;object-fit:cover;border-radius:6px;flex-shrink:0" loading="lazy" onerror="this.style.display='none'" />`:'';}).join('')}</div><div style="display:flex;gap:8px;margin-top:12px"><button class="btn btn-o btn-sm" onclick="go('track')">Track Order</button></div></div></div>`).join('');
+  document.getElementById('accnt').innerHTML=`<div class="acgrid">
+    <div class="acsb">
+      <div class="acav">${init}</div>
+      <div class="acname">${S.user.name||'Valued Customer'}</div>
+      <div class="acemail">${S.user.email}</div>
+      <nav class="acnav">
+        <button class="acni on"><span class="niico">📦</span> My Orders</button>
+        <button class="acni" onclick="go('wishlist')"><span class="niico">♡</span> Wishlist (${S.wl.length})</button>
+        <button class="acni" onclick="go('track')"><span class="niico">📍</span> Track Order</button>
+        <button class="acni" onclick="doLogout()"><span class="niico">→</span> Sign Out</button>
+      </nav>
+    </div>
+    <div>
+      <div class="acsec">
+        <div class="acsecti">My Orders</div>
+        ${ordHtml}
+      </div>
+      ${S.coData.ad1?`<div class="acsec" style="margin-top:20px"><div class="acsecti">Saved Address</div><div style="background:var(--s2);border:1px solid var(--bdm);border-radius:var(--rm);padding:18px;font-size:13px;color:var(--tx2);line-height:1.7">${S.coData.ad1}, ${S.coData.ct}, ${S.coData.pin}</div></div>`:''}
+    </div>
+  </div>`;
+}
+
+function renderWL(){
+  const prods=P.filter(p=>S.wl.includes(p.id));
+  document.getElementById('wlPG').innerHTML=prods.length
+    ? prods.map(p=>pCard(p)).join('')
+    : `<div style="grid-column:1/-1;text-align:center;padding:60px 20px"><div style="font-family:var(--ff);font-size:28px;margin-bottom:12px">Your wishlist is empty</div><p style="color:var(--tx2);margin-bottom:24px">Save pieces you love for later.</p><button class="btn btn-p" onclick="go('shop','all')">Explore Collections</button></div>`;
+}
+
+// ── TRACK ─────────────────────────────────────────────────────────
+function doTrack(e){
+  e.preventDefault();
+  const val=(document.getElementById('trkinp').value||'').trim();
+  const ord=S.orders.find(o=>o.id.toLowerCase()===val.toLowerCase());
+  const res=document.getElementById('trkres');
+  res.style.display='block';
+  if(!ord){
+    res.innerHTML=`<div style="background:var(--surface);border:1px solid var(--bdm);border-radius:var(--rl);padding:40px;text-align:center"><div style="font-size:32px;margin-bottom:14px">🔍</div><div style="font-family:var(--ff);font-size:22px;margin-bottom:8px">Order not found</div><p style="color:var(--tx2);font-size:14px">Check your order number and try again.</p></div>`;
+    return;
+  }
+  const si={'confirmed':0,'processing':1,'shipped':2,'delivered':3}[ord.status]??0;
+  res.innerHTML=`<div style="background:var(--surface);border:1px solid var(--bdm);border-radius:var(--rl);padding:32px">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:26px">
+      <div><div style="font-family:var(--ff);font-size:24px;font-weight:500">${ord.id}</div><div style="font-size:13px;color:var(--tx3);margin-top:4px">${new Date(ord.date).toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</div></div>
+      <span class="ocstbdg st-conf">${ord.status}</span>
+    </div>
+    <div class="tsteps" style="margin-bottom:28px">${[['Placed','Order received'],['Processing','Being prepared'],['Shipped','On the way'],['Delivered','Enjoy!']].map(([l,sub],i)=>`<div class="tstep ${i<=si?'done':i===si+1?'act':''}"><div class="tdot2">${i<=si?'✓':i+1}</div><div class="tlbl2">${l}</div></div>`).join('')}</div>
+    <div style="background:var(--s2);border-radius:var(--rm);padding:18px;margin-bottom:18px"><div style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--tx3);margin-bottom:6px">Est. Delivery</div><div style="font-family:var(--ff);font-size:20px;font-weight:500">${ord.ddate}</div></div>
+    <div style="display:flex;gap:8px;overflow-x:auto">${ord.items.map(ci=>{const p=gp(ci.id);return p?`<div style="min-width:72px;text-align:center"><img src="${p.img}" style="width:72px;height:90px;object-fit:cover;border-radius:6px" loading="lazy" onerror="this.style.display='none'" /><div style="font-size:10px;color:var(--tx3);margin-top:4px">${ci.qty}×</div></div>`:'';}).join('')}</div>
+  </div>`;
+}
+
+// ── AUTH ──────────────────────────────────────────────────────────
+function doLogin(){
+  const em=(document.getElementById('lEmail').value||'').trim();
+  const pw=(document.getElementById('lPwd').value||'').trim();
+  if(!em||!pw){toast('Please fill in all fields','error');return;}
+  S.user={email:em,name:em.split('@')[0].replace(/[^a-zA-Z]/g,' ').trim()};
+  save(); closeModal('authovl'); renderACC();
+  toast(`Welcome back!`,'success');
+}
+function doRegister(){
+  const f=document.getElementById('rFirst').value.trim(), l=document.getElementById('rLast').value.trim();
+  const em=document.getElementById('rEmail').value.trim(), pw=document.getElementById('rPwd').value.trim();
+  if(!f||!em||!pw){toast('Please fill all required fields','error');return;}
+  S.user={email:em,name:`${f} ${l}`.trim()};
+  save(); closeModal('authovl'); renderACC();
+  toast('Account created! Welcome to Juliette.','success');
+}
+function doLogout(){ S.user=null; save(); renderACC(); toast('Signed out','info'); }
+function switchTab(t){
+  document.getElementById('loginFrm').style.display=t==='login'?'':'none';
+  document.getElementById('regFrm').style.display=t==='register'?'':'none';
+  document.querySelectorAll('.mtab').forEach((el,i)=>el.classList.toggle('active',i===(t==='login'?0:1)));
+}
+
+// ── SEARCH ────────────────────────────────────────────────────────
+function openSearch(){ document.getElementById('srch').classList.add('open'); setTimeout(()=>document.getElementById('sinput').focus(),100); }
+function closeSearch(){ document.getElementById('srch').classList.remove('open'); document.getElementById('sinput').value=''; document.getElementById('sres').innerHTML=''; }
+function doSearch(q){
+  const res=document.getElementById('sres');
+  if(!q.trim()){res.innerHTML='';return;}
+  const hits=P.filter(p=>p.name.toLowerCase().includes(q.toLowerCase())||p.desc.toLowerCase().includes(q.toLowerCase())).slice(0,6);
+  res.innerHTML=hits.map(p=>`<div onclick="goProduct(${p.id});closeSearch()" style="cursor:pointer;background:var(--s2);border:1px solid var(--bd);border-radius:var(--rm);overflow:hidden;transition:border-color var(--tf)" onmouseover="this.style.borderColor='var(--bdm)'" onmouseout="this.style.borderColor='var(--bd)'"><img src="${p.img}" alt="${p.name}" style="width:100%;aspect-ratio:3/4;object-fit:cover" loading="lazy" /><div style="padding:10px"><div style="font-size:12px;font-weight:500;margin-bottom:4px">${p.name}</div><div style="font-family:var(--ff);font-size:14px;font-weight:500;color:var(--tx2)">${fp(p.price)}</div></div></div>`).join('')||`<p style="grid-column:1/-1;color:var(--tx3);font-size:13px">No results for "${q}"</p>`;
+}
+
+// ── MODALS ────────────────────────────────────────────────────────
+function openModal(id){ document.getElementById(id).classList.add('open'); }
+function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+
+// ── MISC ──────────────────────────────────────────────────────────
+function openMM(){ document.getElementById('mmenu').classList.add('open'); }
+function closeMM(){ document.getElementById('mmenu').classList.remove('open'); }
+function doNewsletter(e){ e.preventDefault(); toast('Welcome to the inner circle! 🌸 Check your inbox.','success'); e.target.reset(); }
+function doContact(e){ e.preventDefault(); toast('Message sent! We\'ll be in touch within 24 hours.','success'); e.target.reset(); }
+
+// ── SCROLL REVEAL ─────────────────────────────────────────────────
+function setupReveal(){
+  const io=new IntersectionObserver((entries)=>{entries.forEach(en=>{if(en.isIntersecting)en.target.classList.add('in');});},{threshold:.12});
+  document.querySelectorAll('.rv:not(.in)').forEach(el=>io.observe(el));
+}
+
+// ── BACK TO TOP ───────────────────────────────────────────────────
+window.addEventListener('scroll',()=>{
+  document.getElementById('btt').classList.toggle('show',window.scrollY>400);
+});
+
+// ── KEYBOARD ─────────────────────────────────────────────────────
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+    closeSearch();
+    document.querySelectorAll('.movlay.open').forEach(m=>m.classList.remove('open'));
+    closeMM(); closeCart();
+  }
+});
+
+// ── INIT ──────────────────────────────────────────────────────────
+window.addEventListener('DOMContentLoaded',()=>{
+  updBadge();
+  go('home');
+  setTimeout(()=>{ const l=document.getElementById('loader'); l.classList.add('gone'); },900);
+  setupReveal();
+});
+</script>
+</body>
+</html>
